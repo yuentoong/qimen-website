@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qimen Metaphysics</title>
+<meta name="description" content="Qimen Dunjia consultations: divination, destiny readings, auspicious date selection and feng shui.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f5e59">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a quiet, exact practitioner's studio
+   IDEA an ink-brushed consultation board on white paper, sealed in red
+   PICTURE the nine-palace board drawn large in ink, doors and stars in their home palaces
+   COLOUR white paper, ink black, jade #0f5e59 dominant, seal red #b3261e accent
+   TYPE Noto Serif SC for characters and headings + Figtree for text
+   LAYOUT laptop: title and booking left, board right; phone: title, board, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1312);--ink:light-dark(#141414,#eceeed);--muted:light-dark(#5c6261,#9aa3a1);--line:light-dark(#d9dddc,#2a3331);--panel:light-dark(#f4f6f5,#151c1b);--jade:light-dark(#0f5e59,#4fb3a9);--jadeSoft:light-dark(#e3efed,#17302d);--seal:light-dark(#b3261e,#ef6b5f);--onJade:light-dark(#ffffff,#0e1312)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.cn{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+h1,h2,h3{font-family:"Noto Serif SC",Georgia,serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+a{color:var(--jade)}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--muted);font-size:17px;max-width:62ch;margin:12px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Figtree,sans-serif;text-decoration:none;border:1.5px solid var(--jade);cursor:pointer}
+.btn.solid{background:var(--jade);color:var(--onJade)}
+.btn.line{background:var(--bg);color:var(--jade)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+.sample{font-size:13px;color:var(--muted);margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.brand b{font:600 15px Figtree,sans-serif;letter-spacing:.12em}
+.links{display:flex;gap:4px 20px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 0}
+.links a:hover{color:var(--jade)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:720px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:18px}.links a{flex:none}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="Qimen Metaphysics logo"><b>QIMEN METAPHYSICS</b></a>
+    <nav class="links" aria-label="Sections"><a href="#services">Services</a><a href="#qimen">About Qimen</a><a href="#process">How it works</a><a href="#about">About me</a><a href="#faq">FAQ</a><a href="articles.html">Articles</a></nav>
+    <a class="btn solid" href="#book">Book a reading</a>
+  </div>
+</header>
+
+<style>
+.hero{display:grid;gap:clamp(28px,5vw,64px);align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin-top:14px}
+.hero h1 span{display:block;font-size:.5em;color:var(--muted);font-weight:500;margin-top:10px;letter-spacing:.04em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stamp{display:inline-grid;place-items:center;width:58px;height:58px;border:2.5px solid var(--seal);color:var(--seal);border-radius:6px;font:900 20px/1.05 "Noto Serif SC",serif;text-align:center;transform:rotate(-4deg)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--ink);border:3px solid var(--ink);border-radius:6px;aspect-ratio:1;max-width:560px;width:100%;justify-self:center;box-shadow:14px 14px 0 var(--jadeSoft)}
+.p{background:var(--bg);position:relative;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(6px,1.4vw,12px)}
+.p .n{font:700 clamp(14px,2vw,20px) Figtree,sans-serif;display:flex;justify-content:space-between;align-items:baseline}
+.p .n i{font:500 clamp(12px,1.6vw,16px) "Noto Serif SC",serif;color:var(--muted);font-style:normal}
+.p .g{align-self:center;justify-self:center;font:700 clamp(22px,4.2vw,40px)/1 "Noto Serif SC",serif}
+.p .s{justify-self:center;font:500 clamp(12px,1.6vw,16px) "Noto Serif SC",serif;color:var(--muted)}
+.p .s em{font:500 clamp(10px,1.2vw,12px) Figtree,sans-serif;font-style:normal;display:block;text-align:center}
+.p.good .g{color:var(--seal)}
+.p.hl{background:var(--jadeSoft)}
+.p.c{place-items:center;grid-template-rows:1fr}
+.p.c img{width:78%;aspect-ratio:1;object-fit:contain;border-radius:6px;background:#fff}
+.p.in{animation:ink .8s ease-out both}
+@keyframes ink{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+.cap{font-size:13.5px;color:var(--muted);text-align:center;margin:14px 0 0}
+</style>
+<section class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="stamp cn" aria-hidden="true">奇<br>门</div>
+      <h1>Clear answers for life’s turning points<span class="cn">奇门遁甲 · Qimen Dunjia consultations</span></h1>
+      <p class="lead">Personal readings that use Qimen Dunjia, the classical Chinese system of time and direction. Bring a question, a decision or a date, and get a plain-English reading of what the chart shows and what to do about it.</p>
+      <div class="ctas"><a class="btn solid" href="#book">Book a reading</a><a class="btn line" href="#services">See services</a></div>
+    </div>
+    <div>
+      <div class="board" id="board" role="img" aria-label="The nine-palace Qimen board, with each door and star in its home palace"></div>
+      <p class="cap">The nine palaces, with each of the eight doors and nine stars in its home position.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc{background:var(--panel);border-block:1px solid var(--line)}
+.grid4{display:grid;gap:16px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px}
+.card .glyph{font:900 40px/1 "Noto Serif SC",serif;color:var(--jade)}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-top:8px;font-size:14px;color:var(--muted)}
+.price b{font:700 20px Figtree,sans-serif;color:var(--ink);white-space:nowrap}
+</style>
+<section class="band svc" id="services">
+  <div class="wrap">
+    <h2>Services</h2>
+    <p class="lead">Every reading is done one to one, online or in person, and you receive written notes afterwards.</p>
+    <div class="grid4" id="services-grid"></div>
+    <p class="sample">Prices and durations are sample figures for this draft.</p>
+  </div>
+</section>
+
+<style>
+.two{display:grid;gap:clamp(24px,5vw,64px);align-items:start}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.two p{margin:0 0 14px}
+.layers{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.layers li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:10px}
+.layers .cn{font:700 26px/1 "Noto Serif SC",serif;color:var(--jade);text-align:center}
+.layers b{display:block}
+.layers span{color:var(--muted);font-size:15px}
+</style>
+<section class="band" id="qimen">
+  <div class="wrap two">
+    <div>
+      <h2>What is Qimen Dunjia?</h2>
+      <p class="lead">Qimen Dunjia (奇门遁甲) is one of the three great classical arts of Chinese metaphysics. It was used for centuries by strategists to choose the right moment and direction for action.</p>
+      <p style="margin-top:16px">A Qimen chart maps a moment in time onto nine palaces. Each palace holds a door, a star, a deity and heavenly stems, and how they interact shows the forces around a question: where support lies, where the obstacles are and when conditions change.</p>
+      <p>The same chart can be cast for the moment you ask a question, for your birth, for a range of future dates, or for the directions of your home or office. That is what makes it so practical for real decisions.</p>
+    </div>
+    <ul class="layers">
+      <li><span class="cn">八门</span><div><b>Eight Doors</b><span>The human layer: actions, people and how events unfold.</span></div></li>
+      <li><span class="cn">九星</span><div><b>Nine Stars</b><span>The heaven layer: timing, mindset and the climate around you.</span></div></li>
+      <li><span class="cn">八神</span><div><b>Eight Deities</b><span>The spirit layer: hidden help, protection or interference.</span></div></li>
+      <li><span class="cn">天干</span><div><b>Heavenly Stems</b><span>The people and things involved, including you as the asker.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:2px solid var(--ink)}
+.steps li{padding:20px 20px 4px 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--jade);border:3px solid var(--bg)}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:15.5px}
+.proc{background:var(--jadeSoft)}
+</style>
+<section class="band proc" id="process">
+  <div class="wrap">
+    <h2>How a consultation works</h2>
+    <ol class="steps">
+      <li><b>Send your request</b><span>Choose a service and tell me your question, plus your birth details if the reading needs them.</span></li>
+      <li><b>I cast the chart</b><span>I prepare the chart for your question, birth time, date range or floor plan before we meet.</span></li>
+      <li><b>We talk it through</b><span>A call or meeting where I explain what the chart shows and answer your follow-up questions.</span></li>
+      <li><b>Written notes</b><span>You receive a summary of the reading, the key dates and the recommended actions.</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.about{display:grid;gap:clamp(24px,5vw,56px);align-items:center}
+@media(min-width:760px){.about{grid-template-columns:minmax(0,340px) minmax(0,1fr)}}
+.about img.me{width:100%;max-width:340px;aspect-ratio:825/1024;object-fit:cover;border-radius:14px;margin-inline:auto;box-shadow:12px 12px 0 var(--jadeSoft)}
+.about p{margin:0 0 14px;max-width:66ch}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <img class="me" src="assets/portrait.jpg" alt="Portrait of the Qimen Metaphysics practitioner">
+    <div>
+      <h2>About me</h2>
+      <p class="lead">I came to Qimen Dunjia looking for a way to make better decisions, and stayed because of how precise it is.</p>
+      <p style="margin-top:16px">I study and practise Qimen in the ChaiBu, rotating-plate tradition, and I use my own charting software built on that method. My readings are practical: what the chart shows, what it means for you, and what to do next.</p>
+      <p>I see clients in Singapore and online across time zones, in English and Mandarin.</p>
+      <p class="sample">Draft biography. Replace it with your own story, training and languages.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{background:var(--panel);border-block:1px solid var(--line)}
+.qa{margin-top:28px;display:grid;gap:10px;max-width:860px}
+.qa details{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 18px}
+.qa summary{cursor:pointer;font-weight:600;font-size:17px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.qa summary::after{content:"+";color:var(--jade);font-size:22px;line-height:1}
+.qa details[open] summary::after{content:"−"}
+.qa p{margin:0 0 16px;color:var(--muted)}
+</style>
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="qa" id="qa"></div>
+  </div>
+</section>
+
+<style>
+.book{display:grid;gap:clamp(28px,5vw,64px);align-items:start}
+@media(min-width:900px){.book{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.contact{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.contact li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:16px}
+.contact span{color:var(--muted)}
+form{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
+.row2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.out{display:none;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.out.show{display:grid}
+.out pre{white-space:pre-wrap;font:14px/1.5 Figtree,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0}
+.out .ctas{margin-top:0}
+.msg{font-size:14px;color:var(--jade);min-height:1em;margin:0}
+</style>
+<section class="band" id="book">
+  <div class="wrap book">
+    <div>
+      <h2>Book a reading</h2>
+      <p class="lead">Send your request and I’ll reply within two working days with available times and payment details.</p>
+      <ul class="contact">
+        <li><span>WhatsApp</span><a href="https://wa.me/6588589988" id="wa-link">+65 8858 9988</a></li>
+        <li><span>Email</span><a href="mailto:hello@qimenmetaphysics.com">hello@qimenmetaphysics.com</a></li>
+        <li><span>Based in</span>Singapore · online worldwide</li>
+      </ul>
+      <p class="sample">The email address is a placeholder for this draft.</p>
+    </div>
+    <form id="bookForm" novalidate>
+      <div class="row2">
+        <label>Your name<input id="fName" autocomplete="name" required></label>
+        <label>Service<select id="fService"></select></label>
+      </div>
+      <div class="row2">
+        <label>Preferred format<select id="fFormat"><option>Online video call</option><option>In person (Singapore)</option><option>Written reading only</option></select></label>
+        <label>Birth date and time (if needed)<input id="fBirth" placeholder="e.g. 6 Jan 1980, 12:10, Singapore"></label>
+      </div>
+      <label>Your question or what you’d like help with<textarea id="fQ" required></textarea></label>
+      <button class="btn solid" type="submit">Prepare my request</button>
+      <p class="msg" id="fMsg" role="status"></p>
+      <div class="out" id="out">
+        <pre id="outText"></pre>
+        <div class="ctas"><a class="btn solid" id="sendWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn line" type="button" id="copyReq">Copy text</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:var(--jade);color:var(--onJade)}
+footer .wrap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start}
+footer a{color:inherit}
+footer p{margin:0 0 8px;font-size:14.5px;opacity:.92}
+footer b{font:600 15px Figtree,sans-serif;letter-spacing:.12em;display:block;margin-bottom:8px}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <div><b>QIMEN METAPHYSICS</b><p class="cn">奇门遁甲 · 问事 · 命盘 · 择日 · 风水</p></div>
+    <div><p><a href="#services">Services</a> · <a href="#book">Book a reading</a> · <a href="articles.html">Articles</a></p><p>WhatsApp <a href="https://wa.me/6588589988">+65 8858 9988</a></p><p>hello@qimenmetaphysics.com</p></div>
+    <div><p>Readings are for guidance and reflection. They don’t replace medical, legal or financial advice.</p><p>© <span id="yr"></span> Qimen Metaphysics</p></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6588589988?text=Hello%2C%20I%E2%80%99d%20like%20to%20ask%20about%20a%20Qimen%20reading." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5C9.1 3.5 3.5 9 3.5 15.8c0 2.4.7 4.6 1.9 6.5L3.6 28.5l6.4-1.7c1.8 1 3.8 1.5 6 1.5 6.9 0 12.5-5.5 12.5-12.4S22.9 3.5 16 3.5Z" fill="#fff"/><path d="M16 5.6c-5.7 0-10.3 4.6-10.3 10.2 0 2.2.7 4.2 1.9 5.8l-1.1 4 4.2-1.1c1.6 1 3.4 1.5 5.3 1.5 5.7 0 10.3-4.5 10.3-10.2S21.7 5.6 16 5.6Z" fill="#25D366"/><path d="M12.3 10.6c-.3-.6-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.8 5.9 5.2 2.9 1.1 3.5.9 4.1.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4l-2.3-1.1c-.3-.1-.5-.2-.8.2l-1 1.3c-.2.2-.4.3-.7.1-.4-.2-1.5-.5-2.8-1.7-1-.9-1.7-2-1.9-2.4-.2-.4 0-.5.2-.7l.5-.6c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.6l-1.1-2.5Z" fill="#fff"/></svg><span>WhatsApp</span></a>
+<style>
+.wa-float{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;font:600 15px Figtree,sans-serif;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .15s}
+.wa-float:hover{transform:translateY(-2px)}
+.wa-float svg{width:40px;height:40px}
+@media(max-width:600px){.wa-float{padding:8px}.wa-float span{display:none}}
+footer{padding-bottom:96px!important}
+</style>
+<script>
+{
+const SERVICES = [
+  {cn:'问', name:'Divination', sub:'问事', text:'A chart cast for the moment you ask, to answer one specific question.', pts:['Relationships, career, business or exams','Who holds the advantage, and what to do','Best timing for your next move'], price:'S$88', len:'45 min'},
+  {cn:'命', name:'Destiny reading', sub:'命盘', text:'Your birth chart read for character, strengths and the shape of your life.', pts:['Personality, career and relationship palaces','Your 10-year outlook, year by year','Compatibility with a partner (add-on)'], price:'S$188', len:'90 min'},
+  {cn:'择', name:'Date selection', sub:'择日', text:'The most favourable dates and hours for an important event.', pts:['Weddings, launches, signing, moving','Ranked shortlist of dates and hours','Matched to your own birth chart'], price:'S$128', len:'Written'},
+  {cn:'风', name:'Feng Shui', sub:'风水', text:'Your destiny chart mapped onto the directions of your home or office.', pts:['Which rooms and directions support you','Desk, bed and entrance placement','Element colours and objects to adjust'], price:'S$388', len:'Home visit or online'}
+];
+const FAQ = [
+  ['Do I need my exact birth time?','For Divination, no: the chart is cast for the moment you ask. For a Destiny reading, Date selection matched to you, or Feng Shui, an accurate birth time gives the best result. If you only know it roughly, tell me and I’ll explain what we can still read.'],
+  ['How is Qimen different from Bazi or astrology?','Bazi reads your birth pillars. Qimen adds time, direction and the people around you, so it works especially well for specific questions, choosing dates and planning action.'],
+  ['Can we do the reading online?','Yes. Most consultations happen by video call, and the chart is calculated for the time zone where you were born or where you are asking from.'],
+  ['What should I prepare?','Your question, written as clearly as you can, and your birth date, time and place if the service needs them. For Feng Shui, a floor plan with north marked.'],
+  ['Is my information kept private?','Yes. Your details are used only to prepare your reading and are never shared.']
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+// Nine-palace board in the Lo Shu layout, with each door and star in its home palace
+const PAL = {4:['巽','杜','辅','Obstruct'],9:['离','景','英','View'],2:['坤','死','芮','Death'],3:['震','伤','冲','Injury'],7:['兑','惊','柱','Dispute'],8:['艮','生','任','Life'],1:['坎','休','蓬','Rest'],6:['乾','开','心','Open']};
+const GOOD = new Set(['开','休','生']);
+$('board').innerHTML = [4,9,2,3,5,7,8,1,6].map((p, i) => {
+  if (p === 5) return `<div class="p c in" style="animation-delay:${i*70}ms"><img src="assets/logo.png" alt=""></div>`;
+  const [tri, door, star, en] = PAL[p];
+  return `<div class="p in ${GOOD.has(door) ? 'good' : ''} ${p === 6 ? 'hl' : ''}" style="animation-delay:${i*70}ms"><div class="n">${p}<i>${tri}</i></div><div class="g">${door}门</div><div class="s">天${star}<em>${en} door</em></div></div>`;
+}).join('');
+
+$('services-grid').innerHTML = SERVICES.map(s => `<article class="card"><div class="glyph">${s.cn}</div><h3>${esc(s.name)} <span class="cn" style="color:var(--muted);font-size:.7em">${s.sub}</span></h3><div><p>${esc(s.text)}</p><ul>${s.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div><div class="price"><span>${esc(s.len)}</span><b>${esc(s.price)}</b></div></article>`).join('');
+$('fService').innerHTML = SERVICES.map(s => `<option>${esc(s.name)}</option>`).join('') + '<option>Not sure yet</option>';
+$('qa').innerHTML = FAQ.map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+$('yr').textContent = new Date().getFullYear();
+
+const WA = '6588589988';
+let reqText = '';
+$('bookForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('fName').value.trim(), q = $('fQ').value.trim();
+  if (!name || !q) { $('fMsg').textContent = 'Please add your name and your question.'; (name ? $('fQ') : $('fName')).focus(); return; }
+  reqText = `Hello, I’d like to book a reading.\nName: ${name}\nService: ${$('fService').value}\nFormat: ${$('fFormat').value}\nBirth details: ${$('fBirth').value.trim() || 'not given'}\nQuestion: ${q}`;
+  $('outText').textContent = reqText;
+  $('sendWa').href = `https://wa.me/${WA}?text=${encodeURIComponent(reqText)}`;
+  $('out').classList.add('show');
+  $('fMsg').textContent = 'Your request is ready. Send it on WhatsApp, or copy it into an email.';
+});
+$('copyReq').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(reqText); $('fMsg').textContent = 'Copied.'; }
+  catch { $('fMsg').textContent = 'Select the text above and copy it.'; }
+});
+}
+</script>
+</body>
+</html>
