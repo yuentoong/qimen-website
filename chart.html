@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qimen Chart · Qimen Metaphysics</title>
+<meta name="description" content="Free Hour Qimen Dunjia chart for any date, time and place.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f5e59">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;700;900&family=Noto+Serif+SC:wght@500;700;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/articles.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="Qimen Metaphysics logo"><b>QIMEN METAPHYSICS</b></a>
+  <nav class="links" aria-label="Site"><a href="index.html#services">Services</a><a href="index.html#qimen">About Qimen</a><a href="index.html#about">About me</a><a href="chart.html" aria-current="page">Qimen chart</a><a href="articles.html">Articles</a></nav>
+  <div class="themeSw" role="radiogroup" aria-label="Day or night mode"><button type="button" role="radio" data-t="auto" title="Auto (follow device)" aria-label="Auto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M12 3.7a8.3 8.3 0 0 1 0 16.6Z" class="fill"/></svg></button><button type="button" role="radio" data-t="light" title="Day" aria-label="Day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button><button type="button" role="radio" data-t="dark" title="Night" aria-label="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6Z" class="fill"/></svg></button></div>
+  <a class="btn" href="index.html#book">Book a reading</a>
+</div></header>
+<style>
+/* VOICE work tool, quiet and exact, as in the practitioner's own app
+   IDEA the ink-ruled nine-palace consultation board on white paper
+   PICTURE the live chart itself, drawn large with direction labels around it
+   COLOUR white paper, ink, jade for the brand, seal red for auspicious, element colours on stems
+   TYPE Noto Serif SC for chart characters + Figtree for controls
+   LAYOUT laptop: chart left, time controls and chart details right; phone: title, chart, controls, details */
+:root{--wood:light-dark(#2e7d32,#6cc070);--fire:light-dark(#c0392b,#f07a6c);--earth:light-dark(#7b4f2c,#c4946c);--metal:light-dark(#b07d00,#f2c24f);--water:light-dark(#1f5fa8,#6fa8ec)}
+.tool{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 0}
+.tool h1{font-size:clamp(30px,4.4vw,44px);margin:0}
+.tool .sub{color:var(--muted);margin:8px 0 0;max-width:70ch;font-size:16px}
+.cols{display:grid;gap:24px;margin-top:24px}
+@media(min-width:960px){.cols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.side{position:sticky;top:84px}}
+.side{display:grid;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h2{font-size:18px;margin:0 0 10px}
+</style>
+<main class="tool">
+  <h1>Qimen chart</h1>
+  <p class="sub">Cast an Hour Qimen chart for this moment or any date and time. The chart updates every two hours. To understand what it means for your question, <a href="index.html#book">book a reading</a>.</p>
+  <div class="cols">
+
+<style>
+.frame{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:". t ." "l b r" ". o .";gap:4px 6px}
+.ftop{grid-area:t}.fbot{grid-area:o}.fl{grid-area:l}.fr{grid-area:r}
+.ftop,.fbot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fl,.fr{display:flex;align-items:center;justify-content:center}
+.flab{text-align:center;font-size:12.5px;color:var(--muted);line-height:1.3;padding:2px 4px}
+.flab b{display:block;color:var(--ink);font-size:13.5px}
+.fl .flab,.fr .flab{width:56px}
+.board{grid-area:b;container-type:inline-size;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--line);gap:1px}
+.pal{background:var(--bg);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr 1fr;padding:6px;aspect-ratio:1/1.02}
+.pal.zf{background:var(--jadeSoft)}
+.hd{align-self:start}
+.num{font:700 clamp(15px,4.4cqw,30px)/1 Figtree,sans-serif;white-space:nowrap}
+.tri{color:var(--muted);line-height:1.15;white-space:nowrap;margin-top:2px}
+.tri b{display:block;font:500 clamp(12px,2.6cqw,17px) "Noto Serif SC",serif}
+.tri span{display:block;font:600 clamp(9px,1.9cqw,12px)/1.2 Figtree,sans-serif}
+.tsym{font-size:.8em;margin-left:3px;vertical-align:1px}
+.marks{display:flex;gap:3px;justify-self:end;align-self:start}
+.mk{font:500 clamp(11px,2.3cqw,14px) "Noto Serif SC",serif;border:1px solid var(--muted);color:var(--muted);border-radius:50%;width:1.7em;height:1.7em;display:grid;place-items:center}
+.mk.horse{border-color:var(--earth);color:var(--earth)}
+.c{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.c b{font:700 clamp(17px,4.6cqw,34px)/1.1 "Noto Serif SC",serif;white-space:nowrap}
+.c b sup{font:500 .45em Figtree,sans-serif;color:var(--muted)}
+.c i{font-style:normal;font-size:clamp(9px,1.9cqw,13px);color:var(--muted);line-height:1.2;white-space:nowrap}
+.dei{align-self:start}
+.dei b{font-size:clamp(17px,4.4cqw,32px)}
+.c.hid b{color:var(--muted);font-weight:500}
+.c.box b{outline:2px solid var(--jade);outline-offset:1px;border-radius:3px;padding:0 2px}
+.c.good b{color:var(--seal)}
+.pal.ctr{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;justify-items:center;align-items:center}
+.ctr>.num{justify-self:start}
+.e0,.c i.e0,.tri.e0{color:var(--wood)}.e1,.c i.e1,.tri.e1{color:var(--fire)}.e2,.c i.e2,.tri.e2{color:var(--earth)}.e3,.c i.e3,.tri.e3{color:var(--metal)}.e4,.c i.e4,.tri.e4{color:var(--water)}
+.c i[class^=e]{font-weight:600}
+.legendRow{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;margin-top:12px;font-size:13.5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:600}
+.legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:-1px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;color:var(--muted);font-size:13.5px;margin-top:8px}
+.key b{color:var(--ink)}
+.key .sw{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--jadeSoft);border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
+label.cnSw{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+label.cnSw input{width:18px;height:18px;margin:0;accent-color:var(--jade)}
+.cnOnly .board .c i,.cnOnly .board .tri span{display:none}
+.cnOnly .board .c b{font-size:clamp(20px,5.6cqw,40px)}
+.cnOnly .board .tri b{font-size:clamp(14px,3.2cqw,20px)}
+@media(max-width:600px){
+.frame{display:block;position:relative}
+.fl,.fr{position:absolute;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;z-index:1}
+.fl{left:calc(-1 * max(5vw,16px) + 2px)}.fr{right:calc(-1 * max(5vw,16px) + 2px)}
+.fl .flab,.fr .flab{width:auto;padding:0;font-size:10px;white-space:nowrap}
+.fl .flab b,.fr .flab b{display:inline;font-size:10.5px}
+.fl .an,.fr .an{display:none}
+.flab{font-size:11px}
+.pal{aspect-ratio:1/1;padding:3px 2px}
+.board .c i{font-size:8px;line-height:1.05}
+.board .c b{font-size:clamp(15px,4.8cqw,19px);line-height:1.05}
+.board .dei b{font-size:clamp(14px,4.4cqw,18px)}
+.board .tri span{display:none}
+.board .hd .num{font-size:15px}
+.mk{font-size:10px;width:1.5em;height:1.5em}.marks{flex-direction:column;gap:2px}
+.cnOnly .board .c b{font-size:clamp(18px,6.2cqw,27px)}
+}
+</style>
+    <section aria-label="Chart">
+      <div class="frame" id="frame"><div class="ftop" id="fTop"></div><div class="fl" id="fL"></div><div class="board" id="board" aria-label="Nine palace Qimen chart"></div><div class="fr" id="fR"></div><div class="fbot" id="fBot"></div></div>
+      <div class="legendRow"><div class="legend" aria-label="Five Element colours"><span class="e0">Wood</span><span class="e1">Fire</span><span class="e2">Earth</span><span class="e3">Metal</span><span class="e4">Water</span></div><label class="cnSw"><input type="checkbox" id="cnOnly"> Chinese only</label></div>
+      <p class="key"><span><span class="sw"></span>Palace of the Zhi Fu 值符</span><span><b class="cn">空</b> Emptiness</span><span><b class="cn">马</b> Traveling Horse</span><span>Boxed stem: Hour stem</span><span>Red: auspicious symbol</span></p>
+    </section>
+
+<style>
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg);margin-bottom:12px}
+.seg button{border:0;background:none;color:var(--ink);font:600 14px Figtree,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--jade);color:var(--onJade)}
+.fgrid{display:grid;gap:12px}
+.flabel{display:grid;gap:5px;font-size:13.5px;font-weight:600}
+.panel input,.panel select{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+.tsel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sbtn{min-height:44px;border-radius:8px;border:1px solid var(--jade);background:var(--bg);color:var(--jade);font:600 15px Figtree,sans-serif;cursor:pointer}
+.sbtn:hover{background:var(--jadeSoft)}
+.seg button:focus-visible,.sbtn:focus-visible,.panel input:focus-visible,.panel select:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.zone{font-size:14px;color:var(--muted);margin:0}
+.zone b{color:var(--ink)}
+.linkb{border:0;background:none;color:var(--jade);font:600 14px Figtree,sans-serif;text-decoration:underline;cursor:pointer;padding:4px 0}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.pillars div{padding:6px 2px;border-left:1px solid var(--line)}
+.pillars div:first-child{border-left:0}
+.pillars small{display:block;font-size:13px;color:var(--muted)}
+.pillars b{display:block;font:700 clamp(26px,5vw,34px)/1.15 "Noto Serif SC",serif}
+.pillars i{display:block;font-style:normal;font-size:12px;font-weight:600;line-height:1.1;margin-bottom:2px}
+.cnOnly .pillars i{display:none}
+dl.info{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:14px 0 0;font-size:15px}
+dl.info dt{color:var(--muted)}
+dl.info dd{margin:0;font-weight:500}
+.warn{margin:12px 0 0;border-left:3px solid var(--seal);padding:6px 10px;font-size:14px;background:var(--bg)}
+.warn:empty{display:none}
+.cta2{background:var(--jadeSoft);border-radius:12px;padding:16px;display:grid;gap:8px}
+.cta2 p{margin:0;font-size:15px}
+.cta2 .btn{justify-self:start}
+</style>
+    <div class="side">
+      <section class="panel" aria-labelledby="whenH">
+        <h2 id="whenH">Date and time</h2>
+        <div class="seg" role="group" aria-label="Time"><button type="button" id="tNow" aria-pressed="true">Now</button><button type="button" id="tSet" aria-pressed="false">Set time</button></div>
+        <form id="form" class="fgrid">
+          <label class="flabel">Date<input id="fDate" type="date" required></label>
+          <div class="flabel"><span id="tLab">Time</span>
+            <div class="tsel" role="group" aria-labelledby="tLab">
+              <select id="fHour" aria-label="Hour"></select><span aria-hidden="true">:</span>
+              <select id="fMin" aria-label="Minute"></select>
+              <select id="fAmpm" aria-label="AM or PM"><option>AM</option><option>PM</option></select>
+            </div>
+          </div>
+          <div class="step"><button class="sbtn" id="prev" type="button">‹ 2 hours</button><button class="sbtn" id="next" type="button">2 hours ›</button></div>
+          <p class="zone" id="zoneLine"></p>
+          <div id="zoneBox" hidden class="fgrid">
+            <label class="flabel">Search places<input id="zSearch" type="search" placeholder="e.g. Kuala Lumpur, London" autocomplete="off"></label>
+            <label class="flabel">Time zone<select id="fZone"></select></label>
+          </div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="detH">
+        <h2 id="detH">Chart details</h2>
+        <div class="pillars cn" id="pillars"></div>
+        <dl class="info" id="info"></dl>
+        <p class="warn" id="warn"></p>
+      </section>
+      <div class="cta2"><p>The chart shows the energy of the moment. A reading puts it to work on your question.</p><a class="btn" href="index.html#book">Book a reading</a></div>
+    </div>
+  </div>
+</main>
+
+<script src="assets/qimen-engine.js"></script>
+<script>
+{
+const Q = window.Qimen;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const pad = n => String(n).padStart(2, '0');
+const LAYOUT = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+const TRI = {1:['☵','坎','Kan'],2:['☷','坤','Kun'],3:['☳','震','Zhen'],4:['☴','巽','Xun'],6:['☰','乾','Qian'],7:['☱','兑','Dui'],8:['☶','艮','Gen'],9:['☲','离','Li']};
+const PAL = {1:[4,'北','N','子','Rat'],2:[2,'西南','SW','未申','Goat / Monkey'],3:[0,'东','E','卯','Rabbit'],4:[0,'东南','SE','辰巳','Dragon / Snake'],6:[3,'西北','NW','戌亥','Dog / Pig'],7:[3,'西','W','酉','Rooster'],8:[2,'东北','NE','丑寅','Ox / Tiger'],9:[1,'南','S','午','Horse']};
+const DEI_EL = {符:0,合:0,天:3,地:2,蛇:1,阴:3,玄:4,虎:3};
+const GATE_EL = {开:3,生:2,休:4,景:1,惊:3,杜:0,伤:0,死:2};
+const STAR_EL = {辅:0,心:3,任:2,英:1,冲:0,芮:2,柱:3,蓬:4,禽:2};
+const DEI_EN = {符:'Leader',蛇:'Serpent',阴:'Darkness',合:'Partner',虎:'W Tiger',玄:'B Tortoise',地:'9 Earth',天:'9 Heaven'};
+const GATE_EN = {休:'Rest',生:'Life',伤:'Injury',杜:'Obstruct',景:'View',死:'Death',惊:'Dispute',开:'Open'};
+const STAR_EN = {蓬:'Bandit',任:'Diplomat',冲:'Impulse',辅:'Advisor',英:'Fearless',芮:'Problem',柱:'Destroyer',心:'Doctor',禽:'Minister'};
+const GOOD = new Set(['开','休','生','辅','心','任','符','合','阴','地','天']);
+const BR_EL = [4,2,0,0,2,1,1,2,3,3,2,4];
+const MON = { 1: 'Dec', 8: 'Jan/Feb', 3: 'Mar', 4: 'Apr/May', 9: 'Jun', 2: 'Jul/Aug', 7: 'Sep', 6: 'Oct/Nov' };
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const YI = [4, 5, 6, 7, 8, 9];
+const stemEl = s => Math.floor(s / 2);
+const shownStem = idx => { const s = idx % 10; return s === 0 ? YI[Math.floor(idx / 10)] : s; };
+
+// ---------- time zones: the visitor's own zone is detected from their device ----------
+const deviceZone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Singapore'; } catch { return 'Asia/Singapore'; } })();
+const cityOf = z => z.split('/').slice(1).join(' / ').replace(/_/g, ' ') || z;
+const COMMON = [['Asia/Singapore','Singapore'],['Asia/Kuala_Lumpur','Malaysia (West)'],['Asia/Kuching','Malaysia (East)'],['Asia/Jakarta','Jakarta'],['Asia/Bangkok','Bangkok'],['Asia/Ho_Chi_Minh','Ho Chi Minh City'],['Asia/Manila','Manila'],['Asia/Hong_Kong','Hong Kong'],['Asia/Macau','Macau'],['Asia/Taipei','Taipei'],['Asia/Shanghai','China'],['Asia/Tokyo','Tokyo'],['Asia/Seoul','Seoul'],['Asia/Kolkata','India'],['Australia/Perth','Perth'],['Australia/Sydney','Sydney'],['Pacific/Auckland','Auckland'],['Europe/London','London'],['America/Vancouver','Vancouver'],['America/New_York','New York']];
+const REGION = { Africa:'Africa', America:'Americas', Asia:'Asia', Atlantic:'Atlantic', Australia:'Australia', Europe:'Europe', Indian:'Indian Ocean', Pacific:'Pacific' };
+let ALL = []; try { ALL = Intl.supportedValuesOf('timeZone'); } catch { ALL = COMMON.map(z => z[0]); }
+const nameOf = z => (COMMON.find(c => c[0] === z) || [0, cityOf(z)])[1];
+function zoneOptions(q) {
+  q = (q || '').trim().toLowerCase();
+  const hit = (v, n) => !q || n.toLowerCase().includes(q) || v.toLowerCase().replace(/_/g, ' ').includes(q);
+  const opt = (v, n) => `<option value="${esc(v)}">${esc(n)}</option>`;
+  let html = hit(deviceZone, 'your location ' + cityOf(deviceZone)) ? `<optgroup label="Your location">${opt(deviceZone, nameOf(deviceZone) + ' (detected)')}</optgroup>` : '';
+  const com = COMMON.filter(([v, n]) => v !== deviceZone && hit(v, n));
+  if (com.length) html += `<optgroup label="Common">${com.map(([v, n]) => opt(v, n)).join('')}</optgroup>`;
+  const groups = {};
+  for (const z of ALL) { const r = z.split('/')[0]; if (!REGION[r] || !z.includes('/') || !hit(z, cityOf(z))) continue; (groups[r] = groups[r] || []).push(z); }
+  html += Object.keys(groups).sort().map(r => `<optgroup label="${REGION[r]}">${groups[r].sort((a, b) => cityOf(a).localeCompare(cityOf(b))).map(z => opt(z, cityOf(z))).join('')}</optgroup>`).join('');
+  return html;
+}
+
+function wallAt(ms, zone) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+  return { year: +p.year, month: +p.month, day: +p.day, hour: +p.hour % 24, minute: +p.minute };
+}
+const addHours = (l, h) => { const d = new Date(Date.UTC(l.year, l.month - 1, l.day, l.hour + h, l.minute)); return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours(), minute: d.getUTCMinutes() }; };
+const fmtDate = l => `${pad(l.day)}/${pad(l.month)}/${l.year} (${WD[new Date(Date.UTC(l.year, l.month - 1, l.day)).getUTCDay()]})`;
+const fmt12 = (h, m) => `${(h % 12) || 12}:${pad(m)} ${h < 12 ? 'AM' : 'PM'}`;
+
+// ---------- direction labels around the board ----------
+const flab = p => { const x = PAL[p]; return `<div class="flab"><b>${x[2]} <span class="cn">${x[1]}</span></b><span class="cn">${x[3]}</span> <span class="an">${esc(x[4].replace(' / ', '/'))}</span><br>${MON[p]}</div>`; };
+$('fTop').innerHTML = [4, 9, 2].map(flab).join(''); $('fBot').innerHTML = [8, 1, 6].map(flab).join('');
+$('fL').innerHTML = flab(3); $('fR').innerHTML = flab(7);
+
+function board(c) {
+  const hourStem = shownStem(c.pillarIdx.hour);
+  const sc = (s, cls = '') => `<div class="c ${cls}"><b class="e${stemEl(s)}">${Q.STEMS[s]}</b><i class="e${stemEl(s)}">${Q.STEMS_PY[s]}</i></div>`;
+  const sym = (lab, en, key, el) => `<div class="c ${GOOD.has(key) ? 'good' : ''}"><b>${lab}</b><i class="e${el}">${en}</i></div>`;
+  return LAYOUT.map(p => {
+    const x = c.palaces[p];
+    if (p === 5) return `<div class="pal ctr"><div class="num">5</div>${sc(x.earth)}</div>`;
+    const marks = (x.void ? '<span class="mk" title="Emptiness">空</span>' : '') + (x.horse ? '<span class="mk horse" title="Traveling Horse">马</span>' : '');
+    const qin = x.qinStem !== undefined;
+    return `<div class="pal ${p === c.zhiFuPalace ? 'zf' : ''}">
+      <div class="hd"><div class="num">${p}<span class="tsym e${PAL[p][0]}">${TRI[p][0]}</span></div><div class="tri e${PAL[p][0]}"><b>${TRI[p][1]}</b><span>${TRI[p][2]}</span></div></div>
+      <div class="dei c ${GOOD.has(x.deity) ? 'good' : ''}"><b>${Q.DEITY_FULL[x.deity]}</b><i class="e${DEI_EL[x.deity]}">${DEI_EN[x.deity]}</i></div>
+      <div class="marks">${marks}</div>
+      ${qin ? sc(x.qinStem) : '<div></div>'}${sym(Q.GATE_FULL[x.gate], GATE_EN[x.gate], x.gate, GATE_EL[x.gate])}${sc(x.heaven, x.heaven === hourStem ? 'box' : '')}
+      ${sc(x.hidden, 'hid')}${sym(qin ? '天芮<sup>禽</sup>' : Q.STAR_FULL[x.star], qin ? 'Problem/Min' : STAR_EN[x.star], x.star, STAR_EL[x.star])}${sc(x.earth)}</div>`;
+  }).join('');
+}
+
+function render() {
+  const c = Q.castChart(local, zone);
+  $('board').innerHTML = board(c);
+  const P = c.pillarIdx;
+  $('pillars').innerHTML = [['Hour', P.hour], ['Day', P.day], ['Month', P.month], ['Year', P.year]].map(([n, i]) =>
+    `<div><small>${n}</small><b class="e${stemEl(i % 10)}">${Q.STEMS[i % 10]}</b><i class="e${stemEl(i % 10)}">${Q.STEMS_PY[i % 10]}</i><b class="e${BR_EL[i % 12]}">${Q.BRANCHES[i % 12]}</b><i class="e${BR_EL[i % 12]}">${Q.BRANCHES_PY[i % 12]}</i></div>`).join('');
+  const nt = wallAt(c.nextTerm.startMs, zone), L = c.lunar;
+  const rows = [
+    ['Date', fmtDate(local)], ['Lunar', `${L.leap ? 'Leap ' : ''}${L.month}M${L.day}D`],
+    ['Time', `${fmt12(local.hour, local.minute)} (${Q.formatOffset(c.offsetMinutes)}) · ${nameOf(zone)}`],
+    ['Cycle', `${c.yang ? 'Yang' : 'Yin'} ${c.ju} · ${c.term.name} ${c.yuan}`], ['Lead', `${c.leadXun} (${c.leadYi})`],
+    ['Zhi Fu', `${Q.STAR_FULL[c.zhiFuStar]} ${STAR_EN[c.zhiFuStar]}`], ['Zhi Shi', `${Q.GATE_FULL[c.zhiShiGate]} ${GATE_EN[c.zhiShiGate]}`],
+    ['Next term', `${c.nextTerm.name} · ${pad(nt.day)}/${pad(nt.month)}/${nt.year} ${fmt12(nt.hour, nt.minute)}`]];
+  $('info').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  $('warn').textContent = c.warnings.join(' ');
+  // reflect the moment in the controls
+  $('fDate').value = `${local.year}-${pad(local.month)}-${pad(local.day)}`;
+  $('fHour').value = String((local.hour % 12) || 12); $('fMin').value = pad(local.minute); $('fAmpm').value = local.hour < 12 ? 'AM' : 'PM';
+  $('zoneLine').innerHTML = `Time zone: <b>${esc(nameOf(zone))}</b> (${esc(Q.formatOffset(c.offsetMinutes))})${zone === deviceZone ? ', detected from your device' : ''}. <button type="button" class="linkb" id="zToggle">${$('zoneBox').hidden ? 'Change' : 'Hide'}</button>`;
+}
+
+// ---------- state and controls ----------
+let zone = deviceZone, mode = 'now', local = wallAt(Date.now(), zone), timer = null;
+$('fHour').innerHTML = Array.from({ length: 12 }, (_, i) => `<option>${i + 1}</option>`).join('');
+$('fMin').innerHTML = Array.from({ length: 60 }, (_, i) => `<option>${pad(i)}</option>`).join('');
+$('fZone').innerHTML = zoneOptions(''); $('fZone').value = zone;
+function setMode(m) {
+  mode = m; $('tNow').setAttribute('aria-pressed', m === 'now'); $('tSet').setAttribute('aria-pressed', m === 'set');
+  clearInterval(timer);
+  if (m === 'now') { local = wallAt(Date.now(), zone); timer = setInterval(() => { local = wallAt(Date.now(), zone); render(); }, 30000); }
+}
+function readForm() {
+  if (!$('fDate').value) return;
+  const [y, mo, d] = $('fDate').value.split('-').map(Number);
+  let h = +$('fHour').value % 12; if ($('fAmpm').value === 'PM') h += 12;
+  local = { year: y, month: mo, day: d, hour: h, minute: +$('fMin').value };
+  setMode('set'); render();
+}
+$('tNow').onclick = () => { setMode('now'); render(); };
+$('tSet').onclick = () => setMode('set');
+['fDate', 'fHour', 'fMin', 'fAmpm'].forEach(id => $(id).addEventListener('change', readForm));
+$('form').addEventListener('submit', e => { e.preventDefault(); readForm(); });
+$('prev').onclick = () => { local = addHours(local, -2); setMode('set'); render(); };
+$('next').onclick = () => { local = addHours(local, 2); setMode('set'); render(); };
+$('zoneLine').addEventListener('click', e => { if (!e.target.closest('#zToggle')) return; $('zoneBox').hidden = !$('zoneBox').hidden; render(); if (!$('zoneBox').hidden) $('zSearch').focus(); });
+$('zSearch').addEventListener('input', () => {
+  const cur = $('fZone').value; $('fZone').innerHTML = zoneOptions($('zSearch').value) || zoneOptions('');
+  if ([...$('fZone').options].some(o => o.value === cur)) $('fZone').value = cur;
+});
+$('fZone').addEventListener('change', () => {
+  zone = $('fZone').value;
+  if (mode === 'now') local = wallAt(Date.now(), zone);
+  render();
+});
+
+// Chinese-only labels, remembered on this device
+let cnOnly = false;
+try { cnOnly = localStorage.getItem('qm.site.cnOnly') === '1'; } catch {}
+const applyCn = () => { document.body.classList.toggle('cnOnly', cnOnly); $('cnOnly').checked = cnOnly; };
+$('cnOnly').onchange = () => { cnOnly = $('cnOnly').checked; try { localStorage.setItem('qm.site.cnOnly', cnOnly ? '1' : '0'); } catch {} applyCn(); };
+applyCn();
+
+setMode('now'); render();
+}
+</script>
+
+<footer><div class="wrap">
+  <div><b>QIMEN METAPHYSICS</b> · <span class="cn">奇门遁甲</span></div>
+  <div><a href="index.html#book">Book a reading</a> · WhatsApp <a href="https://wa.me/6588589988">+65 8858 9988</a></div>
+  <div>Readings are for guidance and reflection. They don’t replace medical, legal or financial advice.</div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/6588589988?text=Hello%2C%20I%E2%80%99d%20like%20to%20ask%20about%20a%20Qimen%20reading." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5C9.1 3.5 3.5 9 3.5 15.8c0 2.4.7 4.6 1.9 6.5L3.6 28.5l6.4-1.7c1.8 1 3.8 1.5 6 1.5 6.9 0 12.5-5.5 12.5-12.4S22.9 3.5 16 3.5Z" fill="#fff"/><path d="M16 5.6c-5.7 0-10.3 4.6-10.3 10.2 0 2.2.7 4.2 1.9 5.8l-1.1 4 4.2-1.1c1.6 1 3.4 1.5 5.3 1.5 5.7 0 10.3-4.5 10.3-10.2S21.7 5.6 16 5.6Z" fill="#25D366"/><path d="M12.3 10.6c-.3-.6-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.8 5.9 5.2 2.9 1.1 3.5.9 4.1.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4l-2.3-1.1c-.3-.1-.5-.2-.8.2l-1 1.3c-.2.2-.4.3-.7.1-.4-.2-1.5-.5-2.8-1.7-1-.9-1.7-2-1.9-2.4-.2-.4 0-.5.2-.7l.5-.6c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.6l-1.1-2.5Z" fill="#fff"/></svg><span>WhatsApp</span></a>
+</body>
+</html>
