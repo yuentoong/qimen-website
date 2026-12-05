@@ -72,6 +72,12 @@ td:first-child{white-space:nowrap}
 footer{background:var(--jade);color:var(--onJade);padding:40px max(5vw,16px) 100px;margin-top:56px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:14.5px}
 footer a{color:inherit}
+.social{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.social a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--onJade) 16%,transparent);color:inherit;transition:background .15s}
+.social a:hover{background:color-mix(in srgb,var(--onJade) 30%,transparent)}
+.social a:focus-visible{outline:2px solid var(--onJade);outline-offset:2px}
+.social svg{width:20px;height:20px;fill:currentColor}
+.social span{font-size:14px;opacity:.92}
 .wa-float{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;font:600 15px Figtree,sans-serif;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .15s}
 .wa-float:hover{transform:translateY(-2px)}
 .wa-float svg{width:40px;height:40px}
