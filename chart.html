@@ -75,17 +75,9 @@
 .ctr>.num{justify-self:start}
 .e0,.c i.e0,.tri.e0{color:var(--wood)}.e1,.c i.e1,.tri.e1{color:var(--fire)}.e2,.c i.e2,.tri.e2{color:var(--earth)}.e3,.c i.e3,.tri.e3{color:var(--metal)}.e4,.c i.e4,.tri.e4{color:var(--water)}
 .c i[class^=e]{font-weight:600}
-.legendRow{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;margin-top:12px;font-size:13.5px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:600}
-.legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:-1px}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;color:var(--muted);font-size:13.5px;margin-top:8px}
 .key b{color:var(--ink)}
 .key .sw{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--jadeSoft);border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
-label.cnSw{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
-label.cnSw input{width:18px;height:18px;margin:0;accent-color:var(--jade)}
-.cnOnly .board .c i,.cnOnly .board .tri span{display:none}
-.cnOnly .board .c b{font-size:clamp(20px,5.6cqw,40px)}
-.cnOnly .board .tri b{font-size:clamp(14px,3.2cqw,20px)}
 @media(max-width:600px){
 .frame{display:block;position:relative}
 .fl,.fr{position:absolute;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;z-index:1}
@@ -101,12 +93,10 @@ label.cnSw input{width:18px;height:18px;margin:0;accent-color:var(--jade)}
 .board .tri span{display:none}
 .board .hd .num{font-size:15px}
 .mk{font-size:10px;width:1.5em;height:1.5em}.marks{flex-direction:column;gap:2px}
-.cnOnly .board .c b{font-size:clamp(18px,6.2cqw,27px)}
 }
 </style>
     <section aria-label="Chart">
       <div class="frame" id="frame"><div class="ftop" id="fTop"></div><div class="fl" id="fL"></div><div class="board" id="board" aria-label="Nine palace Qimen chart"></div><div class="fr" id="fR"></div><div class="fbot" id="fBot"></div></div>
-      <div class="legendRow"><label class="cnSw"><input type="checkbox" id="cnOnly"> Chinese only</label></div>
     </section>
 
 <style>
@@ -130,7 +120,6 @@ label.cnSw input{width:18px;height:18px;margin:0;accent-color:var(--jade)}
 .pillars small{display:block;font-size:13px;color:var(--muted)}
 .pillars b{display:block;font:700 clamp(26px,5vw,34px)/1.15 "Noto Serif SC",serif}
 .pillars i{display:block;font-style:normal;font-size:12px;font-weight:600;line-height:1.1;margin-bottom:2px}
-.cnOnly .pillars i{display:none}
 dl.info{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:14px 0 0;font-size:15px}
 dl.info dt{color:var(--muted)}
 dl.info dd{margin:0;font-weight:500}
@@ -302,12 +291,6 @@ $('fZone').addEventListener('change', () => {
   render();
 });
 
-// Chinese-only labels, remembered on this device
-let cnOnly = false;
-try { cnOnly = localStorage.getItem('qm.site.cnOnly') === '1'; } catch {}
-const applyCn = () => { document.body.classList.toggle('cnOnly', cnOnly); $('cnOnly').checked = cnOnly; };
-$('cnOnly').onchange = () => { cnOnly = $('cnOnly').checked; try { localStorage.setItem('qm.site.cnOnly', cnOnly ? '1' : '0'); } catch {} applyCn(); };
-applyCn();
 
 setMode('now'); render();
 }
