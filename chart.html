@@ -106,8 +106,7 @@ label.cnSw input{width:18px;height:18px;margin:0;accent-color:var(--jade)}
 </style>
     <section aria-label="Chart">
       <div class="frame" id="frame"><div class="ftop" id="fTop"></div><div class="fl" id="fL"></div><div class="board" id="board" aria-label="Nine palace Qimen chart"></div><div class="fr" id="fR"></div><div class="fbot" id="fBot"></div></div>
-      <div class="legendRow"><div class="legend" aria-label="Five Element colours"><span class="e0">Wood</span><span class="e1">Fire</span><span class="e2">Earth</span><span class="e3">Metal</span><span class="e4">Water</span></div><label class="cnSw"><input type="checkbox" id="cnOnly"> Chinese only</label></div>
-      <p class="key"><span><span class="sw"></span>Palace of the Zhi Fu 值符</span><span><b class="cn">空</b> Emptiness</span><span><b class="cn">马</b> Traveling Horse</span><span>Boxed stem: Hour stem</span><span>Red: auspicious symbol</span></p>
+      <div class="legendRow"><label class="cnSw"><input type="checkbox" id="cnOnly"> Chinese only</label></div>
     </section>
 
 <style>
@@ -226,7 +225,7 @@ const fmtDate = l => `${pad(l.day)}/${pad(l.month)}/${l.year} (${WD[new Date(Dat
 const fmt12 = (h, m) => `${(h % 12) || 12}:${pad(m)} ${h < 12 ? 'AM' : 'PM'}`;
 
 // ---------- direction labels around the board ----------
-const flab = p => { const x = PAL[p]; return `<div class="flab"><b>${x[2]} <span class="cn">${x[1]}</span></b><span class="cn">${x[3]}</span> <span class="an">${esc(x[4].replace(' / ', '/'))}</span><br>${MON[p]}</div>`; };
+const flab = p => { const x = PAL[p]; return `<div class="flab"><b>${x[2]} <span class="cn">${x[1]}</span></b></div>`; };
 $('fTop').innerHTML = [4, 9, 2].map(flab).join(''); $('fBot').innerHTML = [8, 1, 6].map(flab).join('');
 $('fL').innerHTML = flab(3); $('fR').innerHTML = flab(7);
 
