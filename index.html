@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0f5e59">
+<script src="assets/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +43,7 @@ a{color:var(--jade)}
 
 <style>
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.nav .wrap{max-width:1320px;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:10px max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
 .brand img{width:44px;height:44px;border-radius:8px;background:#fff;border:1px solid var(--line)}
 .brand b{font:600 15px Figtree,sans-serif;letter-spacing:.12em}
@@ -50,12 +51,21 @@ a{color:var(--jade)}
 .links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 0}
 .links a:hover{color:var(--jade)}
 .nav .btn{min-height:42px;padding:0 18px;font-size:15px}
-@media(max-width:720px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:18px}.links a{flex:none}}
+.themeSw{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:light-dark(#e9edec,#1f2826);box-shadow:inset 0 1px 2px color-mix(in srgb,#000 12%,transparent);flex:none}
+.themeSw button{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
+.themeSw button[aria-checked=true]{background:var(--bg);color:var(--jade);box-shadow:0 1px 3px color-mix(in srgb,#000 22%,transparent)}
+.themeSw button:hover{color:var(--ink)}
+.themeSw button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.themeSw svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.themeSw svg .fill{fill:currentColor;stroke:none}
+@media(max-width:1180px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:18px}.links a{flex:none}}
+@media(max-width:480px){.brand b{display:none}.themeSw button{width:32px;height:32px}.nav .btn,.nav .btn.solid{min-height:40px;padding:0 14px;font-size:14px}}
 </style>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.png" alt="Qimen Metaphysics logo"><b>QIMEN METAPHYSICS</b></a>
     <nav class="links" aria-label="Sections"><a href="#services">Services</a><a href="#qimen">About Qimen</a><a href="#process">How it works</a><a href="#about">About me</a><a href="#faq">FAQ</a><a href="articles.html">Articles</a></nav>
+    <div class="themeSw" role="radiogroup" aria-label="Day or night mode"><button type="button" role="radio" data-t="auto" title="Auto (follow device)" aria-label="Auto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M12 3.7a8.3 8.3 0 0 1 0 16.6Z" class="fill"/></svg></button><button type="button" role="radio" data-t="light" title="Day" aria-label="Day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button><button type="button" role="radio" data-t="dark" title="Night" aria-label="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6Z" class="fill"/></svg></button></div>
     <a class="btn solid" href="#book">Book a reading</a>
   </div>
 </header>
@@ -210,6 +220,15 @@ form{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);
 label{display:grid;gap:6px;font-size:14px;font-weight:600}
 input,select,textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px;width:100%}
 textarea{min-height:110px;resize:vertical}
+fieldset.birth{border:1px solid var(--line);border-radius:10px;padding:14px 16px 16px;margin:0;display:grid;gap:12px;background:var(--bg)}
+fieldset.birth legend{font-weight:700;font-size:15px;padding:0 6px}
+.hint{margin:0;font-size:14px;color:var(--muted)}
+.tfield{display:grid;gap:6px;font-size:14px;font-weight:600}
+.tsel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}
+.tsel span{font-weight:700}
+.tsel select:disabled{opacity:.45}
+label.chk{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
+label.chk input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--jade)}
 .out{display:none;gap:10px;border-top:1px solid var(--line);padding-top:14px}
 .out.show{display:grid}
 .out pre{white-space:pre-wrap;font:14px/1.5 Figtree,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0}
@@ -233,10 +252,28 @@ textarea{min-height:110px;resize:vertical}
         <label>Your name<input id="fName" autocomplete="name" required></label>
         <label>Service<select id="fService"></select></label>
       </div>
-      <div class="row2">
-        <label>Preferred format<select id="fFormat"><option>Online video call</option><option>In person (Singapore)</option><option>Written reading only</option></select></label>
-        <label>Birth date and time (if needed)<input id="fBirth" placeholder="e.g. 6 Jan 1980, 12:10, Singapore"></label>
-      </div>
+      <label>Preferred format<select id="fFormat"><option>Online video call</option><option>In person (Singapore)</option><option>Written reading only</option></select></label>
+      <fieldset class="birth">
+        <legend>Birth details</legend>
+        <p class="hint">Needed for Destiny, Feng Shui and personal date selection. Your birth place lets me correct for the time zone and daylight saving in force when you were born.</p>
+        <div class="row2">
+          <label>Date of birth<input id="fBDate" type="date" min="1900-01-01"></label>
+          <div class="tfield"><span class="lab" id="tLab">Time of birth</span>
+            <div class="tsel" role="group" aria-labelledby="tLab">
+              <select id="fBHour" aria-label="Hour"><option value="">Hour</option></select>
+              <span aria-hidden="true">:</span>
+              <select id="fBMin" aria-label="Minute"><option value="">Min</option></select>
+              <select id="fBAmpm" aria-label="AM or PM"><option>AM</option><option>PM</option></select>
+            </div>
+          </div>
+        </div>
+        <label class="chk"><input type="checkbox" id="fBUnknown"> I don’t know my exact birth time</label>
+        <div class="row2">
+          <label>City of birth<input id="fBCity" autocomplete="off" placeholder="e.g. Singapore, Ipoh, Hong Kong"></label>
+          <label>Country of birth<input id="fBCountry" list="countries" autocomplete="country-name" placeholder="Start typing a country"></label>
+        </div>
+        <datalist id="countries"></datalist>
+      </fieldset>
       <label>Your question or what you’d like help with<textarea id="fQ" required></textarea></label>
       <button class="btn solid" type="submit">Prepare my request</button>
       <p class="msg" id="fMsg" role="status"></p>
@@ -304,12 +341,24 @@ $('qa').innerHTML = FAQ.map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><s
 $('yr').textContent = new Date().getFullYear();
 
 const WA = '6588589988';
+// Birth time selectors and country list
+$('fBHour').innerHTML += Array.from({length: 12}, (_, i) => `<option>${i + 1}</option>`).join('');
+$('fBMin').innerHTML += Array.from({length: 60}, (_, i) => `<option>${String(i).padStart(2, '0')}</option>`).join('');
+$('fBDate').max = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+$('fBUnknown').addEventListener('change', e => ['fBHour', 'fBMin', 'fBAmpm'].forEach(id => { $(id).disabled = e.target.checked; }));
+const COUNTRIES = ['Singapore','Malaysia','Indonesia','Brunei','Thailand','Vietnam','Philippines','Myanmar','Cambodia','Laos','China','Hong Kong','Macau','Taiwan','Japan','South Korea','India','Sri Lanka','Bangladesh','Pakistan','Australia','New Zealand','United Kingdom','Ireland','France','Germany','Netherlands','Switzerland','Italy','Spain','United States','Canada','Mexico','Brazil','United Arab Emirates','Saudi Arabia','Qatar','South Africa'];
+$('countries').innerHTML = COUNTRIES.map(c => `<option value="${c}"></option>`).join('');
 let reqText = '';
 $('bookForm').addEventListener('submit', e => {
   e.preventDefault();
   const name = $('fName').value.trim(), q = $('fQ').value.trim();
   if (!name || !q) { $('fMsg').textContent = 'Please add your name and your question.'; (name ? $('fQ') : $('fName')).focus(); return; }
-  reqText = `Hello, I’d like to book a reading.\nName: ${name}\nService: ${$('fService').value}\nFormat: ${$('fFormat').value}\nBirth details: ${$('fBirth').value.trim() || 'not given'}\nQuestion: ${q}`;
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const bd = $('fBDate').value, h = $('fBHour').value, mi = $('fBMin').value;
+  const dateTxt = bd ? (([y, m, d]) => `${+d} ${MON[m - 1]} ${y}`)(bd.split('-')) : 'not given';
+  const timeTxt = $('fBUnknown').checked ? 'unknown' : (h && mi ? `${h}:${mi} ${$('fBAmpm').value}` : 'not given');
+  const place = [$('fBCity').value.trim(), $('fBCountry').value.trim()].filter(Boolean).join(', ') || 'not given';
+  reqText = `Hello, I’d like to book a reading.\nName: ${name}\nService: ${$('fService').value}\nFormat: ${$('fFormat').value}\nDate of birth: ${dateTxt}\nTime of birth: ${timeTxt}\nPlace of birth: ${place}\nQuestion: ${q}`;
   $('outText').textContent = reqText;
   $('sendWa').href = `https://wa.me/${WA}?text=${encodeURIComponent(reqText)}`;
   $('out').classList.add('show');

@@ -13,7 +13,7 @@ a:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
 
 /* Header */
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1180px;margin:0 auto}
+.nav .wrap{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1320px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
 .brand img{width:44px;height:44px;border-radius:8px;background:#fff;border:1px solid var(--line)}
 .brand b{font:600 15px Figtree,sans-serif;letter-spacing:.12em}
@@ -21,7 +21,16 @@ a:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
 .links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 0}
 .links a:hover,.links a[aria-current]{color:var(--jade)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px Figtree,sans-serif;text-decoration:none;border:1.5px solid var(--jade);background:var(--jade);color:var(--onJade)}
-@media(max-width:720px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:18px}.links a{flex:none}}
+@media(max-width:1180px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:18px}.links a{flex:none}}
+@media(max-width:480px){.brand b{display:none}.themeSw button{width:32px;height:32px}.nav .btn{min-height:40px;padding:0 14px;font-size:14px}}
+
+.themeSw{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:light-dark(#e9edec,#1f2826);box-shadow:inset 0 1px 2px color-mix(in srgb,#000 12%,transparent);flex:none}
+.themeSw button{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
+.themeSw button[aria-checked=true]{background:var(--bg);color:var(--jade);box-shadow:0 1px 3px color-mix(in srgb,#000 22%,transparent)}
+.themeSw button:hover{color:var(--ink)}
+.themeSw button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.themeSw svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.themeSw svg .fill{fill:currentColor;stroke:none}
 
 /* Articles list */
 .band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
