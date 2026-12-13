@@ -115,8 +115,8 @@ a{color:var(--jade)}
 .card h3{font-size:22px}
 .card p{margin:0;color:var(--muted);font-size:15.5px}
 .card ul{margin:6px 0 0;padding-left:18px;font-size:15px}
-.price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-top:8px;font-size:14px;color:var(--muted)}
-.price b{font:700 20px Figtree,sans-serif;color:var(--ink);white-space:nowrap}
+.price{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;border-top:1px solid var(--line);padding-top:12px;margin-top:8px;font-size:14px;color:var(--muted)}
+.price b{font:700 20px Figtree,sans-serif;color:var(--ink);white-space:nowrap;margin-left:auto}
 .price s{font-weight:500;font-size:16px;color:var(--muted);margin-right:6px}
 .card.promo .price b{color:var(--seal)}
 .card.promo{position:relative;border-color:color-mix(in srgb,var(--seal) 45%,var(--line))}
@@ -126,9 +126,9 @@ a{color:var(--jade)}
 <section class="band svc" id="services">
   <div class="wrap">
     <h2>Services</h2>
-    <p class="lead">Paid readings are one to one, online or in person, with written notes afterwards. Feng Shui is done online. Free readings come as a written report.</p>
+    <p class="lead">Paid readings are one to one, online or in person, with written notes afterwards. Feng Shui is done online. During the free offer, Divination and Destiny readings come as a detailed report only.</p>
     <div class="grid4" id="services-grid"></div>
-    <p class="sample">All prices are in US dollars. Prices are sample figures for this draft.</p>
+    <p class="sample">All prices are in US dollars.</p>
   </div>
 </section>
 
@@ -335,10 +335,10 @@ footer{padding-bottom:96px!important}
 <script>
 {
 const SERVICES = [
-  {cn:'问', name:'Divination', sub:'问事', text:'A chart cast for the moment you ask, to answer one specific question.', pts:['Relationships, career, business or exams','Who holds the advantage, and what to do','Best timing for your next move'], price:'US$68', len:'45 min', free:true},
-  {cn:'命', name:'Destiny reading', sub:'命盘', text:'Your birth chart read for character, strengths and the shape of your life.', pts:['Personality, career and relationship palaces','Your 10-year outlook, year by year','Compatibility with a partner (add-on)'], price:'US$148', len:'45 min', free:true},
-  {cn:'择', name:'Date selection', sub:'择日', text:'The most favourable dates and hours for an important event.', pts:['Weddings, launches, signing, moving','Ranked shortlist of dates and hours','Matched to your own birth chart'], price:'US$98', len:'Written'},
-  {cn:'风', name:'Feng Shui', sub:'风水', text:'Your destiny chart mapped onto the directions of your home or office.', pts:['Which rooms and directions support you','Desk, bed and entrance placement','Element colours and objects to adjust'], price:'US$298', len:'1 hour, online'}
+  {cn:'问', name:'Divination', sub:'问事', text:'A chart cast for the moment you ask, to answer one specific question.', pts:['Relationships, career, business or exams','Who holds the advantage, and what to do','Best timing for your next move'], price:'US$88', len:'45 min consultation + detailed report', free:true},
+  {cn:'命', name:'Destiny reading', sub:'命盘', text:'Your birth chart read for character, strengths and the shape of your life.', pts:['Personality, career and relationship palaces','Your 10-year outlook, year by year','Compatibility with a partner (add-on)'], price:'US$98', len:'45 min consultation + detailed report', free:true},
+  {cn:'择', name:'Date selection', sub:'择日', text:'The most favourable dates and hours for an important event.', pts:['Weddings, launches, signing, moving','Ranked shortlist of dates and hours','Matched to your own birth chart'], price:'US$108', len:'Detailed report with recommended dates and hours'},
+  {cn:'风', name:'Feng Shui', sub:'风水', text:'Your destiny chart mapped onto the directions of your home or office.', pts:['Which rooms and directions support you','Desk, bed and entrance placement','Element colours and objects to adjust'], price:'US$188', len:'1 hour online consultation'}
 ];
 // While "free" is true, the card shows the price struck through, "Free", and the written-report-only note.
 // To end the offer, delete ", free:true" from that service.
@@ -361,7 +361,7 @@ $('board').innerHTML = [4,9,2,3,5,7,8,1,6].map((p, i) => {
   return `<div class="p in ${GOOD.has(door) ? 'good' : ''} ${p === 6 ? 'hl' : ''}" style="animation-delay:${i*70}ms"><div class="n">${p}<i>${tri}</i></div><div class="g">${door}门</div><div class="s">天${star}<em>${en} door</em></div></div>`;
 }).join('');
 
-$('services-grid').innerHTML = SERVICES.map(s => `<article class="card${s.free ? ' promo' : ''}">${s.free ? '<span class="badge">Free for a limited time</span>' : ''}<div class="glyph">${s.cn}</div><h3>${esc(s.name)} <span class="cn" style="color:var(--muted);font-size:.7em">${s.sub}</span></h3><div><p>${esc(s.text)}</p><ul>${s.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>${s.free ? '<p class="offer">Free offer: a written report only, with no online or face-to-face consultation.</p>' : ''}<div class="price"><span>${s.free ? 'Written report' : esc(s.len)}</span>${s.free ? `<b><s>${esc(s.price)}</s> Free</b>` : `<b>${esc(s.price)}</b>`}</div></article>`).join('');
+$('services-grid').innerHTML = SERVICES.map(s => `<article class="card${s.free ? ' promo' : ''}">${s.free ? '<span class="badge">Free for a limited time</span>' : ''}<div class="glyph">${s.cn}</div><h3>${esc(s.name)} <span class="cn" style="color:var(--muted);font-size:.7em">${s.sub}</span></h3><div><p>${esc(s.text)}</p><ul>${s.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>${s.free ? '<p class="offer">Limited-time offer: the detailed report is free. The 45 min consultation is not included in the free offer.</p>' : ''}<div class="price"><span>${esc(s.len)}</span>${s.free ? `<b><s>${esc(s.price)}</s> Free</b>` : `<b>${esc(s.price)}</b>`}</div></article>`).join('');
 $('fService').innerHTML = SERVICES.map(s => `<option>${esc(s.name)}</option>`).join('') + '<option>Not sure yet</option>';
 $('qa').innerHTML = FAQ.map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 $('yr').textContent = new Date().getFullYear();
