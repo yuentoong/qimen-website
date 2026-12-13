@@ -227,7 +227,7 @@ fieldset.birth legend{font-weight:700;font-size:15px;padding:0 6px}
 .tsel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}
 .tsel span{font-weight:700}
 .tsel select:disabled{opacity:.45}
-.phone{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:6px}
+.phone{display:grid;grid-template-columns:minmax(0,6em) minmax(0,1fr);gap:6px}
 .phone select{padding-inline:8px}
 label.chk.optin{align-items:flex-start;font-size:14.5px;color:var(--muted)}
 label.chk.optin input{margin-top:2px;flex:none}
@@ -372,6 +372,14 @@ const DIAL = [["Afghanistan", 93], ["Åland Islands", 358], ["Albania", 355], ["
 const DIAL_COMMON = [['Singapore',65],['Malaysia',60],['Indonesia',62],['Hong Kong',852],['China',86],['Taiwan',886],['Australia',61],['United Kingdom',44],['United States',1]];
 $('fCC').innerHTML = `<optgroup label="Common">${DIAL_COMMON.map(([n, c]) => `<option value="${c}">+${c} ${n}</option>`).join('')}</optgroup><optgroup label="All countries">${DIAL.map(([n, c]) => `<option value="${c}">+${c} ${n}</option>`).join('')}</optgroup>`;
 $('fCC').value = '65';
+// Closed: show only the code (+65). Open: show code and country.
+const cc = $('fCC');
+[...cc.options].forEach(o => { o.dataset.full = o.textContent; });
+const ccFull = () => { [...cc.options].forEach(o => { o.textContent = o.dataset.full; }); };
+const ccShort = () => { ccFull(); const o = cc.options[cc.selectedIndex]; if (o) o.textContent = '+' + o.value; };
+['mousedown', 'touchstart', 'focus', 'keydown'].forEach(ev => cc.addEventListener(ev, ccFull, { passive: true }));
+['change', 'blur'].forEach(ev => cc.addEventListener(ev, ccShort));
+ccShort();
 let reqText = '';
 $('bookForm').addEventListener('submit', e => {
   e.preventDefault();
