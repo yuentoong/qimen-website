@@ -2,6 +2,8 @@
 
 Business website for Chris Kan's Qimen Dunjia consultation practice. Plain static HTML, CSS and JavaScript with no build step. Hosted on GitHub Pages from the `main` branch at https://yuentoong.github.io/qimen-website/. Every push to `main` goes live in a minute or two.
 
+**Keep this file up to date.** Whenever you change the website (prices, services, offers, pages, contact details, preferences, or anything listed under Pending), update the matching part of this file in the same commit, so the next session starts from the current state. Remove items from Pending once they are done.
+
 This repository is **public**. Never commit account numbers, passwords, client data, or anything else private.
 
 ## Pages
