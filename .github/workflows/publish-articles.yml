@@ -1,0 +1,41 @@
+name: Publish scheduled articles
+
+# Runs every day around 10:00 Singapore time (02:00 UTC), with a few retries in
+# case GitHub starts the job late. Publishes any article in scheduled/ whose
+# publish time has passed. Can also be started by hand from the Actions tab.
+on:
+  schedule:
+    - cron: '7 2,3,5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-articles
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish articles that are due
+        run: python3 scripts/publish_scheduled.py
+      - name: Commit and push
+        run: |
+          if git diff --quiet && git diff --cached --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo "Nothing to publish."; exit 0
+          fi
+          git config user.name "Qimen Metaphysics"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish scheduled article"
+          git push
+          echo "PUBLISHED=1" >> "$GITHUB_ENV"
+      - name: Rebuild the website
+        if: env.PUBLISHED == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages rebuild request failed; the push may still trigger a build."

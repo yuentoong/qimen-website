@@ -15,6 +15,7 @@ This repository is **public**. Never commit account numbers, passwords, client d
 | `articles.html` | List of articles (cards, newest first) |
 | `articles/*.html` | One file per article |
 | `payment.html` | Payment page, **not live yet** (see Pending) |
+| `scheduled/` | Articles waiting to be published on a schedule (see Articles) |
 | `assets/` | `logo.png`, `portrait.jpg`, favicons, `articles.css` (shared styles for all pages except index), `theme.js` (day/night switch), `qimen-engine.js` (chart engine) |
 
 `index.html` carries its own inline CSS and JavaScript. The other pages share `assets/articles.css`. The header, footer, floating WhatsApp button and day/night switch are **copied into every page**, so a change to any of them must be made in every HTML file.
@@ -57,7 +58,11 @@ The form does not store anything. It builds a message the client sends to Chris 
 
 ## Articles
 
-To add one, copy an existing file in `articles/`, change the title, meta description, date and body, then add a card for it at the top of the list in `articles.html`. Article pages link to shared files with `../`.
+To add one now, copy an existing file in `articles/`, change the title, meta description, date and body, then add a card for it at the top of the list in `articles.html`. Article pages link to shared files with `../`.
+
+**Scheduled articles.** Articles waiting to go live sit in `scheduled/`, with their publish times and card details in `scheduled/schedule.json`. The GitHub Actions workflow `.github/workflows/publish-articles.yml` runs every day at about 10:00 Singapore time (02:07 UTC, retrying at 03:07 and 05:07 in case GitHub runs it late). It runs `scripts/publish_scheduled.py`, which moves each due article into `articles/`, adds its card to the top of `articles.html`, removes it from `schedule.json`, then commits, pushes and asks GitHub Pages to rebuild. To schedule another article, put its finished page in `scheduled/` (same `../` links as `articles/`) and add an entry to `schedule.json`. To publish early, run the workflow by hand from the Actions tab or run the script with a later time. Files in `scheduled/` can be opened by anyone who knows the address, so treat them as public.
+
+Current weekly series (Thursdays, 10:00 Singapore time), a beginner's guide to the chart: Yin and Yang and the Winter Solstice (17 Dec 2026), the five elements (24 Dec), the nine palaces (31 Dec), the 丁未 Fire Goat year 2027 (7 Jan 2027), the eight doors (14 Jan), the nine stars (21 Jan), the eight gods (28 Jan), Li Chun (4 Feb, the day the 丁未 year begins at 9:46 am), the 24 solar terms (11 Feb), Emptiness and the Horse (18 Feb). Dates in the articles (Winter Solstice 22 Dec 2026 4:50 am, Li Chun 4 Feb 2027 9:46 am, Chinese New Year 6 Feb 2027, Rain Water 19 Feb 2027 5:33 am) come from the chart engine.
 
 ## Chris's preferences
 
