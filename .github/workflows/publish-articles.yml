@@ -1,9 +1,9 @@
 name: Publish scheduled articles
 
-# Runs every day from about 10:07 Singapore time (02:07 UTC), retrying every half
-# hour until 16:37, because GitHub sometimes starts scheduled jobs late or skips them. Retries in
-# case GitHub starts the job late. Publishes any article in scheduled/ whose
-# publish time has passed. Can also be started by hand from the Actions tab.
+# Runs every day from about 10:07 Singapore time (02:07 UTC) and retries every
+# half hour until 16:37, because GitHub sometimes starts scheduled jobs late or
+# skips them. Publishes any article in scheduled/ whose publish time has passed.
+# Can also be started by hand from the Actions tab.
 on:
   schedule:
     - cron: '7,37 2-8 * * *'
