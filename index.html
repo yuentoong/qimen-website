@@ -80,8 +80,10 @@ a{color:var(--jade)}
 .p{background:var(--bg);position:relative;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(6px,1.4vw,12px)}
 .p .n{font:700 clamp(14px,2vw,20px) Figtree,sans-serif;display:flex;justify-content:space-between;align-items:baseline}
 .p .n i{font:500 clamp(12px,1.6vw,16px) "Noto Serif SC",serif;color:var(--muted);font-style:normal}
-.p .g{align-self:center;justify-self:center;font:700 clamp(22px,4.2vw,40px)/1 "Noto Serif SC",serif}
-.p .s{justify-self:center;font:500 clamp(12px,1.6vw,16px) "Noto Serif SC",serif;color:var(--muted)}
+.p .g{align-self:center;justify-self:center;text-align:center;font:700 clamp(22px,4.2vw,40px)/1 "Noto Serif SC",serif}
+.p .g em{display:block;margin-top:6px;font:500 clamp(10px,1.2vw,12px)/1.2 Figtree,sans-serif;font-style:normal;color:var(--muted)}
+.p.good .g em{color:var(--muted)}
+.p .s{justify-self:center;text-align:center;font:500 clamp(11px,1.3vw,13px)/1.2 "Noto Serif SC",serif;color:var(--muted)}
 .p .s em{font:500 clamp(10px,1.2vw,12px) Figtree,sans-serif;font-style:normal;display:block;text-align:center}
 .p.good .g{color:var(--seal)}
 .p.hl{background:var(--jadeSoft)}
@@ -353,12 +355,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const $ = id => document.getElementById(id);
 
 // Nine-palace board in the Lo Shu layout, with each door and star in its home palace
-const PAL = {4:['巽','杜','辅','Obstruct'],9:['离','景','英','View'],2:['坤','死','芮','Death'],3:['震','伤','冲','Injury'],7:['兑','惊','柱','Dispute'],8:['艮','生','任','Life'],1:['坎','休','蓬','Rest'],6:['乾','开','心','Open']};
+const PAL = {4:['巽','杜','辅','Obstruct','Advisor'],9:['离','景','英','View','Fearless'],2:['坤','死','芮','Death','Problem'],3:['震','伤','冲','Injury','Impulse'],7:['兑','惊','柱','Dispute','Destroyer'],8:['艮','生','任','Life','Diplomat'],1:['坎','休','蓬','Rest','Bandit'],6:['乾','开','心','Open','Doctor']};
 const GOOD = new Set(['开','休','生']);
 $('board').innerHTML = [4,9,2,3,5,7,8,1,6].map((p, i) => {
   if (p === 5) return `<div class="p c in" style="animation-delay:${i*70}ms"><img src="assets/seal-240.png" alt="Qimen Metaphysics seal"></div>`;
-  const [tri, door, star, en] = PAL[p];
-  return `<div class="p in ${GOOD.has(door) ? 'good' : ''} ${p === 8 ? 'hl' : ''}" style="animation-delay:${i*70}ms"><div class="n">${p}<i>${tri}</i></div><div class="g">${door}门</div><div class="s">天${star}<em>${en} door</em></div></div>`;
+  const [tri, door, star, en, sen] = PAL[p];
+  return `<div class="p in ${GOOD.has(door) ? 'good' : ''} ${p === 8 ? 'hl' : ''}" style="animation-delay:${i*70}ms"><div class="n">${p}<i>${tri}</i></div><div class="g">${door}门<em>${en} Door</em></div><div class="s">天${star}<em>${sen} Star</em></div></div>`;
 }).join('');
 
 $('services-grid').innerHTML = SERVICES.map(s => `<article class="card${s.free ? ' promo' : ''}">${s.free ? '<span class="badge">Free for a limited time</span>' : ''}<div class="glyph">${s.cn}</div><h3>${esc(s.name)} <span class="cn" style="color:var(--muted);font-size:.7em">${s.sub}</span></h3><div><p>${esc(s.text)}</p><ul>${s.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>${s.free ? '<p class="offer">Limited-time offer: the detailed report is free. The 45 min consultation is not included in the free offer.</p>' : ''}<div class="price"><span>${esc(s.len)}</span>${s.free ? `<b><s>${esc(s.price)}</s> Free</b>` : `<b>${esc(s.price)}</b>`}</div></article>`).join('');
