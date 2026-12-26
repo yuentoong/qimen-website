@@ -17,7 +17,7 @@ This repository is **public**. Never commit account numbers, passwords, client d
 | `payment.html` | Payment page, **not live yet** (see Pending) |
 | `scheduled/` | Articles waiting to be published on a schedule (see Articles) |
 | `app/index.html` | Redirect only: `/app` sends Chris to his private Qimen app at `qimen-app.yuentoong.workers.dev`, which is locked with Cloudflare Access (only members of his Cloudflare account can sign in). Not linked from any page and marked noindex. When the app moves to his own domain, update the address here |
-| `assets/` | `logo.png`, `portrait.jpg`, `seal-240.png` (Chris's red seal with a transparent background, used above the home page headline and as a sign-off under the About text), favicons, `articles.css` (shared styles for all pages except index), `theme.js` (day/night switch), `qimen-engine.js` (chart engine) |
+| `assets/` | `logo.png`, `portrait.jpg`, `seal-240.png` (Chris's red seal with a transparent background, used in the centre palace (5) of the home page board and as a sign-off under the About text), favicons, `articles.css` (shared styles for all pages except index), `theme.js` (day/night switch), `qimen-engine.js` (chart engine) |
 
 `index.html` carries its own inline CSS and JavaScript. The other pages share `assets/articles.css`. The header, footer, floating WhatsApp button and day/night switch are **copied into every page**, so a change to any of them must be made in every HTML file.
 

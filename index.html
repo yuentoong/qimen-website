@@ -76,7 +76,6 @@ a{color:var(--jade)}
 .hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin-top:14px}
 .hero h1 span{display:block;font-size:.5em;color:var(--muted);font-weight:500;margin-top:10px;letter-spacing:.04em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.stamp{display:block;width:76px;height:76px;transform:rotate(-3deg)}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--ink);border:3px solid var(--ink);border-radius:6px;aspect-ratio:1;max-width:560px;width:100%;justify-self:center;box-shadow:14px 14px 0 var(--jadeSoft)}
 .p{background:var(--bg);position:relative;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(6px,1.4vw,12px)}
 .p .n{font:700 clamp(14px,2vw,20px) Figtree,sans-serif;display:flex;justify-content:space-between;align-items:baseline}
@@ -87,7 +86,7 @@ a{color:var(--jade)}
 .p.good .g{color:var(--seal)}
 .p.hl{background:var(--jadeSoft)}
 .p.c{place-items:center;grid-template-rows:1fr}
-.p.c img{width:78%;aspect-ratio:1;object-fit:contain;border-radius:6px;background:#fff}
+.p.c img{width:72%;aspect-ratio:1;object-fit:contain;transform:rotate(-3deg);background:linear-gradient(#fff,#fff) center/93% 93% no-repeat}
 .p.in{animation:ink .8s ease-out both}
 @keyframes ink{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
 .cap{font-size:13.5px;color:var(--muted);text-align:center;margin:14px 0 0}
@@ -95,7 +94,6 @@ a{color:var(--jade)}
 <section class="band" id="top">
   <div class="wrap hero">
     <div>
-      <img class="stamp" src="assets/seal-240.png" alt="Qimen Metaphysics seal" width="76" height="76">
       <h1>Clear answers for life’s turning points<span class="cn">奇门遁甲 · Qimen Dunjia consultations</span></h1>
       <p class="lead">Personal readings that use Qimen Dunjia, the classical Chinese system of time and direction. Bring a question, a decision or a date, and get a plain-English reading of what the chart shows and what to do about it.</p>
       <div class="ctas"><a class="btn solid" href="#book">Book a reading</a><a class="btn line" href="#services">See services</a></div>
@@ -184,7 +182,7 @@ a{color:var(--jade)}
 @media(min-width:760px){.about{grid-template-columns:minmax(0,340px) minmax(0,1fr)}}
 .about img.me{width:100%;max-width:340px;aspect-ratio:825/1024;object-fit:cover;border-radius:14px;margin-inline:auto;box-shadow:12px 12px 0 var(--jadeSoft)}
 .about p{margin:0 0 14px;max-width:66ch}
-.about .sign{width:64px;height:64px;margin-top:4px;transform:rotate(2deg)}
+.about .sign{width:64px;height:64px;margin-top:4px;transform:rotate(2deg);background:linear-gradient(#fff,#fff) center/93% 93% no-repeat}
 </style>
 <section class="band" id="about">
   <div class="wrap about">
@@ -358,7 +356,7 @@ const $ = id => document.getElementById(id);
 const PAL = {4:['巽','杜','辅','Obstruct'],9:['离','景','英','View'],2:['坤','死','芮','Death'],3:['震','伤','冲','Injury'],7:['兑','惊','柱','Dispute'],8:['艮','生','任','Life'],1:['坎','休','蓬','Rest'],6:['乾','开','心','Open']};
 const GOOD = new Set(['开','休','生']);
 $('board').innerHTML = [4,9,2,3,5,7,8,1,6].map((p, i) => {
-  if (p === 5) return `<div class="p c in" style="animation-delay:${i*70}ms"><img src="assets/logo.png" alt=""></div>`;
+  if (p === 5) return `<div class="p c in" style="animation-delay:${i*70}ms"><img src="assets/seal-240.png" alt="Qimen Metaphysics seal"></div>`;
   const [tri, door, star, en] = PAL[p];
   return `<div class="p in ${GOOD.has(door) ? 'good' : ''} ${p === 6 ? 'hl' : ''}" style="animation-delay:${i*70}ms"><div class="n">${p}<i>${tri}</i></div><div class="g">${door}门</div><div class="s">天${star}<em>${en} door</em></div></div>`;
 }).join('');
