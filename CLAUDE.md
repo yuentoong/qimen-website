@@ -75,7 +75,7 @@ Current weekly series (Thursdays, 10:00 Singapore time), a beginner's guide to t
 
 ## Pending
 
-1. **Payment page.** Built on the `payment-page` branch, not on `main`. It is waiting for the real details: PayNow and Singapore bank account, Touch 'n Go and Malaysian bank account, and Wise email or Wisetag. Fill in the `PAY` block near the end of `payment.html`, then merge the branch into `main`. The branch also adds a "Payment" link to every footer.
+1. **Checkout.** A checkout step after the booking form (PayNow QR with the amount filled in, Touch 'n Go QR, Wise; USD converted to SGD/MYR and rounded up) is built on the `checkout` branch, not on `main`. Its CLAUDE.md describes it. Waiting for Chris to register +65 8858 9988 for PayNow and to send his real Touch 'n Go QR; then replace the sample TnG QR, test a small PayNow payment and merge `checkout` into `main`. The older `payment-page` branch is superseded and can be deleted.
 2. **Domain.** When Chris buys one (likely `qimenmetaphysics.com`, ideally through Cloudflare Registrar):
    - Move hosting to Cloudflare Pages, building from this repository, and connect the domain.
    - Put his private Qimen app (`yuentoong/qimen-app`) on its own address, for example `app.qimenmetaphysics.com`, protected by Cloudflare Access so only he can log in.
