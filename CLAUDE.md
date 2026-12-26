@@ -10,7 +10,7 @@ This repository is **public**. Never commit account numbers, passwords, client d
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: hero with nine-palace board, services, about Qimen, how it works, about Chris, FAQ, booking form, footer |
+| `index.html` | Home: hero with nine-palace board (doors and stars in their home palaces; palace 8, the Life Door 生门, is shaded on purpose to stand for profit), services, about Qimen, how it works, about Chris, FAQ, booking form, footer |
 | `chart.html` | Public Qimen chart tool (chart only, no interpretation) |
 | `articles.html` | List of articles (cards, newest first) |
 | `articles/*.html` | One file per article |

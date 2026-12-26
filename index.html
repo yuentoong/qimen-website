@@ -358,7 +358,7 @@ const GOOD = new Set(['开','休','生']);
 $('board').innerHTML = [4,9,2,3,5,7,8,1,6].map((p, i) => {
   if (p === 5) return `<div class="p c in" style="animation-delay:${i*70}ms"><img src="assets/seal-240.png" alt="Qimen Metaphysics seal"></div>`;
   const [tri, door, star, en] = PAL[p];
-  return `<div class="p in ${GOOD.has(door) ? 'good' : ''} ${p === 6 ? 'hl' : ''}" style="animation-delay:${i*70}ms"><div class="n">${p}<i>${tri}</i></div><div class="g">${door}门</div><div class="s">天${star}<em>${en} door</em></div></div>`;
+  return `<div class="p in ${GOOD.has(door) ? 'good' : ''} ${p === 8 ? 'hl' : ''}" style="animation-delay:${i*70}ms"><div class="n">${p}<i>${tri}</i></div><div class="g">${door}门</div><div class="s">天${star}<em>${en} door</em></div></div>`;
 }).join('');
 
 $('services-grid').innerHTML = SERVICES.map(s => `<article class="card${s.free ? ' promo' : ''}">${s.free ? '<span class="badge">Free for a limited time</span>' : ''}<div class="glyph">${s.cn}</div><h3>${esc(s.name)} <span class="cn" style="color:var(--muted);font-size:.7em">${s.sub}</span></h3><div><p>${esc(s.text)}</p><ul>${s.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>${s.free ? '<p class="offer">Limited-time offer: the detailed report is free. The 45 min consultation is not included in the free offer.</p>' : ''}<div class="price"><span>${esc(s.len)}</span>${s.free ? `<b><s>${esc(s.price)}</s> Free</b>` : `<b>${esc(s.price)}</b>`}</div></article>`).join('');
