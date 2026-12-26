@@ -1,8 +1,9 @@
 // Day / night mode for every page. Loaded in <head> so the saved choice applies before the page draws.
 // Choices: "auto" follows the visitor's device, "light" is Day, "dark" is Night.
+// New visitors start in Night ("dark") until they pick something else.
 (function () {
   var KEY = 'qm.site.theme';
-  function saved() { try { return localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; } }
+  function saved() { try { return localStorage.getItem(KEY) || 'dark'; } catch (e) { return 'dark'; } }
   function isDark(t) { return t === 'dark' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
   function apply(t) {
     var root = document.documentElement;

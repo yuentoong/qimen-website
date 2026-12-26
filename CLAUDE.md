@@ -25,7 +25,7 @@ This repository is **public**. Never commit account numbers, passwords, client d
 
 - Colours: white paper `#ffffff`, ink `#141414`, jade `#0f5e59` (brand), seal red `#b3261e` (accents, offers). Each has a dark-mode version in the `light-dark()` CSS variables at the top of each page.
 - Fonts (Google Fonts): Noto Serif for English headings, Noto Serif SC for Chinese characters, Figtree for body text. Headings use `"Noto Serif","Noto Serif SC"` in that order. Putting Noto Serif SC first makes apostrophes render too wide.
-- Day/night switch: `assets/theme.js` with three choices (Auto, Day, Night), saved in localStorage.
+- Day/night switch: `assets/theme.js` with three choices (Auto, Day, Night), saved in localStorage. **The default is Night (dark mode)** for anyone who has not chosen yet. Check every change in dark mode first.
 - Check every change at phone width (about 390px) and laptop width (about 1280px). Most visitors are on phones.
 
 ## Business details used on the site
