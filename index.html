@@ -241,6 +241,30 @@ label.chk.optin{align-items:flex-start;font-size:14.5px;color:var(--muted)}
 label.chk.optin input{margin-top:2px;flex:none}
 label.chk{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
 label.chk input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--jade)}
+.checkout{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.checkout[hidden]{display:none}
+.checkout h3{font-size:22px;margin:0}
+.sum{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600}
+.sum b{font:700 20px Figtree,sans-serif;white-space:nowrap}
+.rate{margin:-6px 0 0;font-size:13.5px;color:var(--muted)}
+.paytabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.paytabs button{min-height:52px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px/1.2 Figtree,sans-serif;cursor:pointer;padding:6px 4px}
+.paytabs button small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+.paytabs button[aria-selected=true]{border-color:var(--jade);background:var(--jadeSoft);box-shadow:inset 0 0 0 1px var(--jade)}
+.paytabs button:focus-visible,.copy:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.paypanel{display:grid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.paypanel[hidden]{display:none}
+.amt{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center}
+.amt span{color:var(--muted);font-size:14px}
+.amt b{font:700 22px Figtree,sans-serif;white-space:nowrap}
+.copy{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--jade);font:600 13.5px Figtree,sans-serif;cursor:pointer}
+.qr{justify-self:center;background:#fff;border-radius:10px;padding:10px;line-height:0}
+.qr:empty{display:none}
+.qr svg,.qr img{width:min(220px,60vw);height:auto;display:block}
+.how{margin:0;font-size:14.5px;color:var(--muted)}
+.checkout .ref{margin:0;font-size:14px;font-weight:600;color:var(--seal)}
+.checkout .hint{margin:0;font-size:13.5px;color:var(--muted)}
+@media(max-width:600px){.paytabs button{font-size:13px}}
 .out{display:none;gap:10px;border-top:1px solid var(--line);padding-top:14px}
 .out.show{display:grid}
 .out pre{white-space:pre-wrap;font:14px/1.5 Figtree,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0}
@@ -302,6 +326,36 @@ label.chk input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--
         <pre id="outText"></pre>
         <div class="ctas"><a class="btn solid" id="sendWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn line" type="button" id="copyReq">Copy text</button></div>
       </div>
+      <section class="checkout" id="checkout" hidden aria-labelledby="coTitle">
+        <h3 id="coTitle">Payment</h3>
+        <div class="sum"><span id="coService"></span><b id="coUsd"></b></div>
+        <p class="rate" id="coRate">Loading today’s exchange rate…</p>
+        <div class="paytabs" role="tablist" aria-label="Payment method">
+          <button type="button" role="tab" id="tab-paynow" aria-selected="true">PayNow / SGQR <small>Singapore</small></button>
+          <button type="button" role="tab" id="tab-tng" aria-selected="false">Touch ’n Go <small>Malaysia</small></button>
+          <button type="button" role="tab" id="tab-wise" aria-selected="false">Wise <small>Other countries</small></button>
+        </div>
+        <div class="paypanel" id="pane-paynow" role="tabpanel" aria-labelledby="tab-paynow">
+          <div class="amt"><span>Amount to pay</span><b id="sgdAmt">…</b><button type="button" class="copy" data-copy-from="sgdAmt">Copy</button></div>
+          <div class="qr" id="paynowQr" aria-label="PayNow QR code"></div>
+          <p class="how">Open your banking app, choose <b>Scan &amp; Pay</b> (or PayNow QR) and scan this code. The amount and your name as the reference are already filled in; check them and confirm.</p>
+          <p class="how">Paying from the same phone? Screenshot this code and choose it from your photos in your banking app, or pay by PayNow to <b>+65 8858 9988</b>.</p>
+        </div>
+        <div class="paypanel" id="pane-tng" role="tabpanel" aria-labelledby="tab-tng" hidden>
+          <div class="amt"><span>Amount to pay</span><b id="myrAmt">…</b><button type="button" class="copy" data-copy-from="myrAmt">Copy</button></div>
+          <div class="qr" id="tngQr"></div>
+          <p class="how" id="tngHow"></p>
+        </div>
+        <div class="paypanel" id="pane-wise" role="tabpanel" aria-labelledby="tab-wise" hidden>
+          <div class="amt"><span>Amount to pay</span><b id="usdAmt">…</b><button type="button" class="copy" data-copy-from="usdAmt">Copy</button></div>
+          <div class="amt"><span>Wisetag</span><b id="wiseTag">@yuenk78</b><button type="button" class="copy" data-copy-from="wiseTag">Copy</button></div>
+          <p class="how"><b>Have Wise?</b> In the Wise app, choose Send, search for <b>@yuenk78</b> and send the amount in US dollars. Wise can convert from your own currency.</p>
+          <p class="how"><b>No Wise account?</b> Message me on WhatsApp and I’ll send bank details in your own currency, so you can pay by a normal transfer from your bank.</p>
+        </div>
+        <p class="ref">Please use your name as the payment reference.</p>
+        <div class="ctas"><a class="btn solid" id="paidWa" href="#" target="_blank" rel="noopener">I’ve paid, send my booking</a><button class="btn line" type="button" id="coBack">Edit my details</button></div>
+        <p class="hint">WhatsApp opens with your booking and payment details filled in. Attach a screenshot of your payment before you send.</p>
+      </section>
     </form>
   </div>
 </section>
@@ -335,6 +389,8 @@ footer b{font:600 15px Figtree,sans-serif;letter-spacing:.12em;display:block;mar
 @media(max-width:600px){.wa-float{padding:8px}.wa-float span{display:none}}
 footer{padding-bottom:96px!important}
 </style>
+<script src="assets/qrcode.js"></script>
+<script src="assets/paynow.js"></script>
 <script>
 {
 const SERVICES = [
@@ -371,6 +427,78 @@ $('qa').innerHTML = FAQ.map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><s
 $('yr').textContent = new Date().getFullYear();
 
 const WA = '6588589988';
+// ---------- Checkout: payment details (public) ----------
+const PAY = {
+  paynowMobile: '+6588589988',
+  tngQr: 'assets/tng-qr-sample.svg',   // SAMPLE ONLY: replace with Chris's real Touch 'n Go QR image
+  tngSample: true,                     // set to false once the real TnG QR is in place
+  wiseTag: 'yuenk78'
+};
+const priceUsd = s => Number(String(s.price).replace(/[^0-9.]/g, '')) || 0;
+let rates = null, ratesPromise = null, coMethod = 'paynow', coBase = '', coSvc = null, coAmounts = {};
+function loadRates() {
+  if (ratesPromise) return ratesPromise;
+  const tryOne = (url, pick) => fetch(url).then(r => r.ok ? r.json() : Promise.reject()).then(pick);
+  ratesPromise = tryOne('https://api.frankfurter.dev/v1/latest?base=USD&symbols=SGD,MYR', d => ({ SGD: d.rates.SGD, MYR: d.rates.MYR, date: d.date }))
+    .catch(() => tryOne('https://open.er-api.com/v6/latest/USD', d => ({ SGD: d.rates.SGD, MYR: d.rates.MYR, date: (d.time_last_update_utc || '').slice(5, 16) })))
+    .then(r => { if (!(r.SGD > 0 && r.MYR > 0)) throw 0; rates = r; return r; })
+    .catch(() => { ratesPromise = null; return null; });
+  return ratesPromise;
+}
+function showMethod(m) {
+  coMethod = m;
+  ['paynow', 'tng', 'wise'].forEach(k => { $('tab-' + k).setAttribute('aria-selected', k === m); $('tab-' + k).tabIndex = k === m ? 0 : -1; $('pane-' + k).hidden = k !== m; });
+  updatePaidLink();
+}
+function updatePaidLink() {
+  const a = coAmounts, line = coMethod === 'paynow' ? (a.sgd ? `S$${a.sgd} by PayNow / SGQR` : 'by PayNow / SGQR (amount to confirm)')
+    : coMethod === 'tng' ? (a.myr ? `RM${a.myr} by Touch 'n Go` : "by Touch 'n Go (amount to confirm)") : `US$${a.usd} by Wise to @${PAY.wiseTag}`;
+  const rate = rates && coMethod !== 'wise' ? ` (US$${a.usd} at 1 USD = ${coMethod === 'paynow' ? rates.SGD.toFixed(4) + ' SGD' : rates.MYR.toFixed(4) + ' MYR'})` : '';
+  const text = `${coBase}\nPayment: ${line}${rate}\nI've attached my payment screenshot.`;
+  $('paidWa').href = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+}
+function renderCheckout(name) {
+  const usd = priceUsd(coSvc);
+  coAmounts = { usd };
+  $('coService').textContent = coSvc.name; $('coUsd').textContent = `US$${usd}`; $('usdAmt').textContent = `US$${usd}`;
+  $('sgdAmt').textContent = '…'; $('myrAmt').textContent = '…'; $('paynowQr').innerHTML = '';
+  $('tngQr').innerHTML = PAY.tngQr ? `<img src="${PAY.tngQr}" alt="Touch 'n Go QR code">` : '';
+  $('tngHow').innerHTML = PAY.tngSample
+    ? '<b>Sample QR code only.</b> The real Touch ’n Go QR is coming soon. For now, please message me on WhatsApp for Touch ’n Go payment details.'
+    : 'Open your Touch ’n Go eWallet, tap <b>Scan</b>, scan this code and enter the amount above.';
+  $('coRate').textContent = 'Loading today’s exchange rate…';
+  updatePaidLink();
+  loadRates().then(r => {
+    if (!r) { $('coRate').textContent = 'Today’s exchange rate could not be loaded. Pay the US dollar price by Wise, or message me on WhatsApp for the SGD or MYR amount.'; $('sgdAmt').textContent = 'Ask me'; $('myrAmt').textContent = 'Ask me'; updatePaidLink(); return; }
+    coAmounts.sgd = Math.ceil(usd * r.SGD); coAmounts.myr = Math.ceil(usd * r.MYR);
+    $('sgdAmt').textContent = `S$${coAmounts.sgd}`; $('myrAmt').textContent = `RM${coAmounts.myr}`;
+    $('coRate').textContent = `Converted at today’s rate (1 USD = ${r.SGD.toFixed(4)} SGD, ${r.MYR.toFixed(4)} MYR) and rounded up to the next dollar.`;
+    try {
+      const qr = qrcode(0, 'M');
+      qr.addData(PayNow.payload({ mobile: PAY.paynowMobile, amount: coAmounts.sgd, ref: 'QM ' + name }));
+      qr.make();
+      $('paynowQr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    } catch (e) { $('paynowQr').textContent = ''; }
+    updatePaidLink();
+  });
+}
+document.querySelector('.paytabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) showMethod(b.id.slice(4)); });
+document.querySelector('.paytabs').addEventListener('keydown', e => {
+  const order = ['paynow', 'tng', 'wise'], i = order.indexOf(coMethod);
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const m = order[(i + (e.key === 'ArrowRight' ? 1 : 2)) % 3]; showMethod(m); $('tab-' + m).focus(); }
+});
+$('checkout').addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy-from]'); if (!b) return;
+  const t = $(b.dataset.copyFrom).textContent.replace(/^(US\$|S\$|RM|@)/, '');
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); } catch { b.textContent = 'Select it'; }
+});
+$('coBack').addEventListener('click', () => { $('checkout').hidden = true; $('fName').focus(); });
+// Button label follows the service: paid services go on to payment
+const submitBtn = document.querySelector('#bookForm button[type=submit]');
+const svcByName = n => SERVICES.find(x => x.name === n);
+const syncSubmit = () => { const sv = svcByName($('fService').value); submitBtn.textContent = sv && !sv.free ? 'Continue to payment' : 'Prepare my request'; $('checkout').hidden = true; $('out').classList.remove('show'); };
+$('fService').addEventListener('change', syncSubmit);
+syncSubmit();
 // Birth time selectors and country list
 $('fBHour').innerHTML += Array.from({length: 12}, (_, i) => `<option>${i + 1}</option>`).join('');
 $('fBMin').innerHTML += Array.from({length: 60}, (_, i) => `<option>${String(i).padStart(2, '0')}</option>`).join('');
@@ -404,6 +532,17 @@ $('bookForm').addEventListener('submit', e => {
   const timeTxt = $('fBUnknown').checked ? 'unknown' : (h && mi ? `${h}:${mi} ${$('fBAmpm').value}` : 'not given');
   const place = [$('fBCity').value.trim(), $('fBCountry').value.trim()].filter(Boolean).join(', ') || 'not given';
   reqText = `Hello, I’d like to book a reading.\nName: ${name}\nMobile: +${$('fCC').value} ${mobile}\nEmail: ${email}\nService: ${$('fService').value}\nFormat: ${$('fFormat').value}\nDate of birth: ${dateTxt}\nTime of birth: ${timeTxt}\nPlace of birth: ${place}\nQuestion: ${q}\nUpdates and offers: ${$('fOptin').checked ? 'yes, please' : 'no'}`;
+  const sv = svcByName($('fService').value);
+  if (sv && !sv.free) {
+    coSvc = sv; coBase = reqText.replace('Hello, I’d like to book a reading.', 'Hello, I’d like to book a reading and have made payment.');
+    $('out').classList.remove('show'); $('checkout').hidden = false;
+    renderCheckout(name); showMethod(coMethod);
+    $('fMsg').textContent = 'Almost done. Choose how to pay below.';
+    $('checkout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  if (sv && sv.free) reqText += '\nPayment: free offer, no payment needed';
+  $('checkout').hidden = true;
   $('outText').textContent = reqText;
   $('sendWa').href = `https://wa.me/${WA}?text=${encodeURIComponent(reqText)}`;
   $('out').classList.add('show');

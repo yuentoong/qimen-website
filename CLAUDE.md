@@ -46,9 +46,16 @@ This repository is **public**. Never commit account numbers, passwords, client d
 
 **Limited-time free offer.** `free:true` shows a "Free for a limited time" badge, the price struck through with "Free", and a line saying the free offer covers the detailed report only, not the consultation. To end the offer, remove `free:true` from those services and update the line above the service cards that mentions the free offer.
 
-## Booking form (`index.html`, `#bookForm`)
+## Booking form and checkout (`index.html`, `#bookForm`)
 
-The form does not store anything. It builds a message the client sends to Chris on WhatsApp, or copies. Fields: name, service, mobile (country-code picker that shows only "+65" when closed), email, format, birth details (date picker; hour, minute and AM/PM drop-downs; "birth time unknown" tickbox; city; country drop-down), question, and an unticked marketing opt-in. Mobile and email are collected for future marketing, so keep the opt-in and the matching FAQ privacy answer.
+The form does not store anything. It builds a message the client sends to Chris on WhatsApp. Fields: name, service, mobile (country-code picker that shows only "+65" when closed), email, format, birth details (date picker; hour, minute and AM/PM drop-downs; "birth time unknown" tickbox; city; country drop-down), question, and an unticked marketing opt-in. Mobile and email are collected for future marketing, so keep the opt-in and the matching FAQ privacy answer.
+
+**Free services** (`free:true`) and "Not sure yet" go straight to the WhatsApp message (button: "Prepare my request"). **Paid services** (button: "Continue to payment") open a checkout step below the form: pay at booking, no card payments.
+- Prices are in USD. The page fetches the day's rates in the visitor's browser (Frankfurter `api.frankfurter.dev`, falling back to `open.er-api.com`) and converts to SGD and MYR, **rounded up** to the next whole dollar (`Math.ceil`). If both rate services fail, it says so and asks the client to pay in USD by Wise or message Chris.
+- **PayNow / SGQR (Singapore):** `assets/paynow.js` builds a PayNow QR payload (EMVCo/SGQR format, CRC-16/CCITT-FALSE) to mobile +65 8858 9988 with the exact SGD amount (not editable) and the reference "QM <client name>"; `assets/qrcode.js` (qrcode-generator 1.4.4, MIT) draws it. Chris must register +65 8858 9988 for PayNow with his bank before this goes live, then test with a small payment.
+- **Touch 'n Go (Malaysia):** shows the MYR amount and Chris's TnG QR image. `assets/tng-qr-sample.svg` is a **SAMPLE placeholder** (it encodes only the text "SAMPLE ONLY..." and is stamped SAMPLE). When Chris sends his real TnG QR, save it in `assets/`, point `PAY.tngQr` to it and set `PAY.tngSample` to false (the `PAY` block in `index.html`).
+- **Wise (other countries):** USD amount and Wisetag @yuenk78; clients without Wise are asked to message Chris for local bank details.
+- "I've paid, send my booking" opens WhatsApp with the booking, the method, the amount and the rate used; the client attaches a payment screenshot. The site cannot confirm payments; Chris checks his notifications.
 
 ## Qimen chart (`chart.html`)
 
@@ -75,7 +82,7 @@ Current weekly series (Thursdays, 10:00 Singapore time), a beginner's guide to t
 
 ## Pending
 
-1. **Payment page.** Built on the `payment-page` branch, not on `main`. It is waiting for the real details: PayNow and Singapore bank account, Touch 'n Go and Malaysian bank account, and Wise email or Wisetag. Fill in the `PAY` block near the end of `payment.html`, then merge the branch into `main`. The branch also adds a "Payment" link to every footer.
+1. **Checkout.** Built on the `checkout` branch, not on `main` (see "Booking form and checkout"). Waiting for Chris to register +65 8858 9988 for PayNow and to send his real Touch 'n Go QR. Then: replace the sample TnG QR, test a small PayNow payment, merge `checkout` into `main`. The older `payment-page` branch (a separate payment page) is superseded and can be deleted.
 2. **Domain.** When Chris buys one (likely `qimenmetaphysics.com`, ideally through Cloudflare Registrar):
    - Move hosting to Cloudflare Pages, building from this repository, and connect the domain.
    - Put his private Qimen app (`yuentoong/qimen-app`) on its own address, for example `app.qimenmetaphysics.com`, protected by Cloudflare Access so only he can log in.
