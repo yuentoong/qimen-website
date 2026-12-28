@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qimen Metaphysics · 奇门遁甲咨询</title>
+<meta name="description" content="奇门遁甲咨询：问事、命盘解读、择日与风水。">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f5e59">
+<script src="../assets/theme.js"></script>
+<link rel="alternate" hreflang="en" href="../index.html">
+<link rel="alternate" hreflang="zh-Hans" href="index.html">
+<script src="../assets/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;700;900&family=Noto+Serif+SC:wght@500;700;900&family=Figtree:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a quiet, exact practitioner's studio
+   IDEA an ink-brushed consultation board on white paper, sealed in red
+   PICTURE the nine-palace board drawn large in ink, doors and stars in their home palaces
+   COLOUR white paper, ink black, jade #0f5e59 dominant, seal red #b3261e accent
+   TYPE Noto Serif SC for characters and headings + Figtree for text
+   LAYOUT laptop: title and booking left, board right; phone: title, board, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1312);--ink:light-dark(#141414,#eceeed);--muted:light-dark(#5c6261,#9aa3a1);--line:light-dark(#d9dddc,#2a3331);--panel:light-dark(#f4f6f5,#151c1b);--jade:light-dark(#0f5e59,#4fb3a9);--jadeSoft:light-dark(#e3efed,#17302d);--seal:light-dark(#b3261e,#ef6b5f);--onJade:light-dark(#ffffff,#0e1312)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.cn{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+h1,h2,h3{font-family:"Noto Serif","Noto Serif SC",Georgia,serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+a{color:var(--jade)}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--muted);font-size:17px;max-width:62ch;margin:12px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Figtree,sans-serif;text-decoration:none;border:1.5px solid var(--jade);cursor:pointer}
+.btn.solid{background:var(--jade);color:var(--onJade)}
+.btn.line{background:var(--bg);color:var(--jade)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+.sample{font-size:13px;color:var(--muted);margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{max-width:1320px;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.brand b{font:600 15px Figtree,sans-serif;letter-spacing:.12em}
+.links{display:flex;gap:4px 20px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 0}
+.links a:hover{color:var(--jade)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:light-dark(#e9edec,#1f2826);flex:none}
+.lang a{min-width:40px;height:36px;padding:0 10px;border-radius:999px;display:grid;place-items:center;font:600 14px Figtree,"Noto Sans SC",sans-serif;color:var(--muted);text-decoration:none}
+.lang a[aria-current]{background:var(--bg);color:var(--jade);box-shadow:0 1px 3px color-mix(in srgb,#000 22%,transparent)}
+.lang a:hover{color:var(--ink)}
+.lang a:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+@media(max-width:480px){.lang{padding:3px}.lang a[aria-current]{display:none}.lang a{min-width:44px;height:32px;padding:0 8px;font-size:13px}}
+@media(max-width:480px){.nav .wrap{column-gap:8px}.brand{margin-right:auto}.nav .btn{padding:0 11px!important;font-size:13px!important;min-height:38px!important}.themeSw button{width:32px!important;height:32px!important}}
+.themeSw{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:light-dark(#e9edec,#1f2826);box-shadow:inset 0 1px 2px color-mix(in srgb,#000 12%,transparent);flex:none}
+.themeSw button{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
+.themeSw button[aria-checked=true]{background:var(--bg);color:var(--jade);box-shadow:0 1px 3px color-mix(in srgb,#000 22%,transparent)}
+.themeSw button:hover{color:var(--ink)}
+.themeSw button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.themeSw svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.themeSw svg .fill{fill:currentColor;stroke:none}
+@media(max-width:1400px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:18px}.links a{flex:none}}
+@media(max-width:480px){.brand b{display:none}.themeSw button{width:32px;height:32px}.nav .btn,.nav .btn.solid{min-height:40px;padding:0 14px;font-size:14px}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../assets/logo.png" alt="Qimen Metaphysics 标志"><b>QIMEN METAPHYSICS</b></a>
+    <nav class="links" aria-label="页面导航"><a href="#services">服务</a><a href="#qimen">认识奇门</a><a href="#process">咨询流程</a><a href="#about">关于我</a><a href="#faq">常见问题</a><a href="chart.html">奇门排盘</a><a href="articles.html">文章</a></nav>
+    <div class="lang" role="group" aria-label="Language 语言"><a href="../index.html" lang="en" data-lang="en">EN</a><a href="index.html" lang="zh-Hans" data-lang="zh" aria-current="page">简体</a></div>
+    <div class="themeSw" role="radiogroup" aria-label="日间或夜间模式"><button type="button" role="radio" data-t="auto" title="自动（跟随设备）" aria-label="自动"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M12 3.7a8.3 8.3 0 0 1 0 16.6Z" class="fill"/></svg></button><button type="button" role="radio" data-t="light" title="日间" aria-label="日间"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button><button type="button" role="radio" data-t="dark" title="夜间" aria-label="夜间"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6Z" class="fill"/></svg></button></div>
+    <a class="btn solid" href="#book">预约咨询</a>
+  </div>
+</header>
+
+<style>
+.hero{display:grid;gap:clamp(28px,5vw,64px);align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin-top:14px}
+.hero h1 span{display:block;font-size:.5em;color:var(--muted);font-weight:500;margin-top:10px;letter-spacing:.04em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--ink);border:3px solid var(--ink);border-radius:6px;aspect-ratio:1;max-width:560px;width:100%;justify-self:center;box-shadow:14px 14px 0 var(--jadeSoft)}
+.p{background:var(--bg);position:relative;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(6px,1.4vw,12px)}
+.p .n{font:700 clamp(14px,2vw,20px) Figtree,sans-serif;display:grid;justify-items:start;gap:1px;line-height:1.1}
+.p .n b{font:400 .95em/1 "Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols",sans-serif;color:var(--muted);margin-left:5px}
+.p .n i{font:500 clamp(11px,1.4vw,14px) "Noto Serif SC",serif;color:var(--muted);font-style:normal}
+.p .g{align-self:center;justify-self:center;text-align:center;font:700 clamp(22px,4.2vw,40px)/1 "Noto Serif SC",serif}
+.p .g em{display:none;margin-top:6px;font:500 clamp(10px,1.2vw,12px)/1.2 Figtree,sans-serif;font-style:normal;color:var(--muted)}
+.p.good .g em{color:var(--muted)}
+.p .s{justify-self:center;text-align:center;font:500 clamp(11px,1.3vw,13px)/1.2 "Noto Serif SC",serif;color:var(--muted)}
+.p .s em{font:500 clamp(10px,1.2vw,12px) Figtree,sans-serif;font-style:normal;display:block;text-align:center}
+.p .s em,.p .g em{display:none!important}
+.p .s{font-size:clamp(12px,1.5vw,15px)}
+.p.good .g{color:var(--seal)}
+.p.hl{background:var(--jadeSoft)}
+.p.c{place-items:center;grid-template-rows:1fr}
+.p.c img{width:72%;aspect-ratio:1;object-fit:contain;background:linear-gradient(#fff,#fff) center/93% 93% no-repeat}
+.p.in{animation:ink .8s ease-out both}
+@keyframes ink{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+.cap{font-size:13.5px;color:var(--muted);text-align:center;margin:14px 0 0}
+</style>
+<section class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>人生关口，清楚的答案<span class="cn">奇门遁甲 · 专业咨询</span></h1>
+      <p class="lead">运用奇门遁甲这门研究时间与方位的中国古典学问，为你做个人解读。带着一个问题、一个决定或一个日期来，我会用清楚易懂的话告诉你盘局显示什么，以及接下来该怎么做。</p>
+      <div class="ctas"><a class="btn solid" href="#book">预约咨询</a><a class="btn line" href="#services">查看服务</a></div>
+    </div>
+    <div>
+      <div class="board" id="board" role="img" aria-label="奇门九宫盘，八门九星各居本宫"></div>
+      <p class="cap">九宫图：八门、九星各居本宫。</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc{background:var(--panel);border-block:1px solid var(--line)}
+.grid4{display:grid;gap:16px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px}
+.card .glyph{font:900 40px/1 "Noto Serif SC",serif;color:var(--jade)}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.price{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;border-top:1px solid var(--line);padding-top:12px;margin-top:8px;font-size:14px;color:var(--muted)}
+.price b{font:700 20px Figtree,sans-serif;color:var(--ink);white-space:nowrap;margin-left:auto}
+.price s{font-weight:500;font-size:16px;color:var(--muted);margin-right:6px}
+.card.promo .price b{color:var(--seal)}
+.card.promo{position:relative;border-color:color-mix(in srgb,var(--seal) 45%,var(--line))}
+.badge{position:absolute;top:14px;right:14px;background:var(--seal);color:var(--onJade);font:700 12.5px Figtree,sans-serif;padding:4px 10px;border-radius:999px}
+.offer{margin:4px 0 0!important;font-size:14px!important;color:var(--seal)!important;font-weight:600}
+</style>
+<section class="band svc" id="services">
+  <div class="wrap">
+    <h2>服务</h2>
+    <p class="lead">付费咨询为一对一，可线上或面对面进行，之后附书面总结。风水咨询在线上进行。限时免费期间，问事和命盘解读只提供详细报告。</p>
+    <div class="grid4" id="services-grid"></div>
+    <p class="sample">所有价格均以美元计算。</p>
+  </div>
+</section>
+
+<style>
+.two{display:grid;gap:clamp(24px,5vw,64px);align-items:start}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.two p{margin:0 0 14px}
+.layers{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.layers li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:10px}
+.layers .cn{font:700 26px/1 "Noto Serif SC",serif;color:var(--jade);text-align:center}
+.layers b{display:block}
+.layers span{color:var(--muted);font-size:15px}
+</style>
+<section class="band" id="qimen">
+  <div class="wrap two">
+    <div>
+      <h2>奇门遁甲是什么？</h2>
+      <p class="lead">奇门遁甲是中国术数“三式”之一。千百年来，兵家谋士用它来选择行动的最佳时机与方位。</p>
+      <p style="margin-top:16px">奇门盘把某一时刻排布在九个宫位上。每个宫里有一门、一星、一神和天干，它们之间的互动显示出一个问题周围的各种力量：助力在哪里，阻碍在哪里，情况何时会改变。</p>
+      <p>同样的方法，可以为你提问的那一刻起盘，也可以为你的出生时间、未来一段日子，或住家、办公室的方位起盘。这正是它在现实决策中如此实用的原因。</p>
+    </div>
+    <ul class="layers">
+      <li><span class="cn">八门</span><div><b>八门</b><span>人的层面：作为、人事，以及事情如何发展。</span></div></li>
+      <li><span class="cn">九星</span><div><b>九星</b><span>天的层面：时机、心态和你周围的环境。</span></div></li>
+      <li><span class="cn">八神</span><div><b>八神</b><span>神的层面：暗中的助力、庇护或干扰。</span></div></li>
+      <li><span class="cn">天干</span><div><b>天干</b><span>涉及的人和事，包括提问的你自己。</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:2px solid var(--ink)}
+.steps li{padding:20px 20px 4px 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--jade);border:3px solid var(--bg)}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:15.5px}
+.proc{background:var(--jadeSoft)}
+</style>
+<section class="band proc" id="process">
+  <div class="wrap">
+    <h2>咨询流程</h2>
+    <ol class="steps">
+      <li><b>提交预约</b><span>选择服务，告诉我你的问题；如果解读需要，也请提供出生资料。</span></li>
+      <li><b>我来起盘</b><span>见面之前，我会根据你的问题、出生时间、日期范围或平面图准备好盘局。</span></li>
+      <li><b>当面详谈</b><span>通过电话或见面，我向你解释盘局显示的内容，并回答你的追问。</span></li>
+      <li><b>书面总结</b><span>你会收到解读摘要、关键日期和建议的行动。</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.about{display:grid;gap:clamp(24px,5vw,56px);align-items:center}
+@media(min-width:760px){.about{grid-template-columns:minmax(0,340px) minmax(0,1fr)}}
+.about img.me{width:100%;max-width:340px;aspect-ratio:825/1024;object-fit:cover;border-radius:14px;margin-inline:auto;box-shadow:12px 12px 0 var(--jadeSoft)}
+.about p{margin:0 0 14px;max-width:66ch}
+.about .sign{width:64px;height:64px;margin-top:4px;background:linear-gradient(#fff,#fff) center/93% 93% no-repeat}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <img class="me" src="../assets/portrait.jpg" alt="Qimen Metaphysics 咨询师肖像">
+    <div>
+      <h2>关于 Chris Kan</h2>
+      <p class="lead">我的职业生涯，一直在于看清形势，并选择行动的最佳时机。奇门遁甲这门谋略之学，正是把同样的功夫用在人生之中。</p>
+      <p style="margin-top:16px">我自2002年起在新加坡武装部队担任军官，并在南洋理工大学接受工程训练，因此每一次看盘，我都讲求条理与严谨。</p>
+      <p>工作之外，我是受过专业训练的成人教育工作者，持有学习与绩效高级证书（ACLP），也是动力游艇驾驶执照（PPCDL）教练。我同时是获新加坡体育理事会（Sport Singapore）、AUSTSWIM 及新加坡救生协会认证的游泳教练和救生教练。多年来在课堂上、在水上教人保持冷静、做出正确判断，也塑造了我引导客户的方式：清楚、耐心，并以客户的福祉为先。</p>
+      <p>我的解读务实：盘局显示什么，对你意味着什么，以及下一步该怎么做。我在新加坡接待客户，也为各地时区的客户提供线上咨询。</p>
+      <img class="sign" src="../assets/seal-240.png" alt="" width="64" height="64">
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{background:var(--panel);border-block:1px solid var(--line)}
+.qa{margin-top:28px;display:grid;gap:10px;max-width:860px}
+.qa details{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 18px}
+.qa summary{cursor:pointer;font-weight:600;font-size:17px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.qa summary::after{content:"+";color:var(--jade);font-size:22px;line-height:1}
+.qa details[open] summary::after{content:"−"}
+.qa p{margin:0 0 16px;color:var(--muted)}
+</style>
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2>常见问题</h2>
+    <div class="qa" id="qa"></div>
+  </div>
+</section>
+
+<style>
+.book{display:grid;gap:clamp(28px,5vw,64px);align-items:start}
+@media(min-width:900px){.book{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.contact{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.contact li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:16px}
+.contact span{color:var(--muted)}
+form{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
+.row2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+fieldset.birth{border:1px solid var(--line);border-radius:10px;padding:14px 16px 16px;margin:0;display:grid;gap:12px;background:var(--bg)}
+fieldset.birth legend{font-weight:700;font-size:15px;padding:0 6px}
+.hint{margin:0;font-size:14px;color:var(--muted)}
+.tfield{display:grid;gap:6px;font-size:14px;font-weight:600}
+.tsel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}
+.tsel span{font-weight:700}
+.tsel select:disabled{opacity:.45}
+.phone{display:grid;grid-template-columns:minmax(0,6em) minmax(0,1fr);gap:6px}
+.phone select{padding-inline:8px}
+label.chk.optin{align-items:flex-start;font-size:14.5px;color:var(--muted)}
+label.chk.optin input{margin-top:2px;flex:none}
+label.chk{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
+label.chk input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--jade)}
+.out{display:none;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.out.show{display:grid}
+.out pre{white-space:pre-wrap;font:14px/1.5 Figtree,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0}
+.out .ctas{margin-top:0}
+.msg{font-size:14px;color:var(--jade);min-height:1em;margin:0}
+</style>
+<section class="band" id="book">
+  <div class="wrap book">
+    <div>
+      <h2>预约咨询</h2>
+      <p class="lead">提交预约后，我会在两个工作日内回复你可预约的时间和付款方式。</p>
+      <ul class="contact">
+        <li><span>WhatsApp</span><a href="https://wa.me/6588589988" id="wa-link">+65 8858 9988</a></li>
+        <li><span>电邮</span><a href="mailto:hello@qimenmetaphysics.com">hello@qimenmetaphysics.com</a></li>
+        <li><span>所在地</span>新加坡 · 全球线上咨询</li>
+      </ul>
+      <p class="sample">电邮地址为草稿占位，尚未启用。</p>
+    </div>
+    <form id="bookForm" novalidate>
+      <div class="row2">
+        <label>姓名<input id="fName" autocomplete="name" required></label>
+        <label>服务<select id="fService"></select></label>
+      </div>
+      <div class="row2">
+        <div class="tfield"><span class="lab" id="mLab">手机号码</span>
+          <div class="phone" role="group" aria-labelledby="mLab">
+            <select id="fCC" aria-label="国家区号" autocomplete="tel-country-code"></select>
+            <input id="fMobile" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="8123 4567" aria-label="手机号码" required>
+          </div>
+        </div>
+        <label>电邮地址<input id="fEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required></label>
+      </div>
+      <label>咨询方式<select id="fFormat"><option>线上视频</option><option>面对面（新加坡）</option><option>只需书面解读</option></select></label>
+      <fieldset class="birth">
+        <legend>出生资料</legend>
+        <p class="hint">命盘、风水和个人择日需要这些资料。出生地点能让我按照你出生时当地实行的时区和夏令时进行校正。</p>
+        <div class="row2">
+          <label>出生日期<input id="fBDate" type="date" min="1900-01-01"></label>
+          <div class="tfield"><span class="lab" id="tLab">出生时间</span>
+            <div class="tsel" role="group" aria-labelledby="tLab">
+              <select id="fBHour" aria-label="时"><option value="">时</option></select>
+              <span aria-hidden="true">:</span>
+              <select id="fBMin" aria-label="分"><option value="">分</option></select>
+              <select id="fBAmpm" aria-label="上午或下午"><option value="AM">上午</option><option value="PM">下午</option></select>
+            </div>
+          </div>
+        </div>
+        <label class="chk"><input type="checkbox" id="fBUnknown"> 我不清楚确切的出生时间</label>
+        <div class="row2">
+          <label>出生城市<input id="fBCity" autocomplete="off" placeholder="例如：新加坡、怡保、香港"></label>
+          <label>出生国家<select id="fBCountry" autocomplete="country-name"><option value="">选择国家</option></select></label>
+        </div>
+      </fieldset>
+      <label>你的问题，或想得到哪方面的帮助<textarea id="fQ" required></textarea></label>
+      <label class="chk optin"><input type="checkbox" id="fOptin"> 我愿意通过 WhatsApp 或电邮收到奇门心得、吉日资讯和优惠。可随时取消订阅。</label>
+      <button class="btn solid" type="submit">准备我的预约</button>
+      <p class="msg" id="fMsg" role="status"></p>
+      <div class="out" id="out">
+        <pre id="outText"></pre>
+        <div class="ctas"><a class="btn solid" id="sendWa" href="#" target="_blank" rel="noopener">通过 WhatsApp 发送</a><button class="btn line" type="button" id="copyReq">复制文字</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:var(--jade);color:var(--onJade)}
+footer .wrap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start}
+footer a{color:inherit}
+footer p{margin:0 0 8px;font-size:14.5px;opacity:.92}
+.social{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.social a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--onJade) 16%,transparent);color:inherit;transition:background .15s}
+.social a:hover{background:color-mix(in srgb,var(--onJade) 30%,transparent)}
+.social a:focus-visible{outline:2px solid var(--onJade);outline-offset:2px}
+.social svg{width:20px;height:20px;fill:currentColor}
+.social span{font-size:14px;opacity:.92}
+footer b{font:600 15px Figtree,sans-serif;letter-spacing:.12em;display:block;margin-bottom:8px}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <div><b>QIMEN METAPHYSICS</b><p class="cn">奇门遁甲 · 问事 · 命盘 · 择日 · 风水</p><div class="social" aria-label="社交媒体"><a href="https://www.facebook.com/qimenmetaphysics" target="_blank" rel="noopener" aria-label="Facebook @qimenmetaphysics" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H7.8v3h2.6V21h3.1Z"/></svg></a><a href="https://www.instagram.com/qimenmetaphysics" target="_blank" rel="noopener" aria-label="Instagram @qimenmetaphysics" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6C4.8 6 6 4.8 8.4 4.7c.9-.1 1.2-.1 3.6-.1ZM12 3c-2.4 0-2.8 0-3.7.1C5 3.2 3.2 5 3.1 8.3 3 9.2 3 9.6 3 12s0 2.8.1 3.7c.1 3.3 1.9 5.1 5.2 5.2.9.1 1.3.1 3.7.1s2.8 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-.9.1-1.3.1-3.7s0-2.8-.1-3.7c-.1-3.3-1.9-5.1-5.2-5.2C14.8 3 14.4 3 12 3Z"/></svg></a><a href="https://www.tiktok.com/@qimenmetaphysics" target="_blank" rel="noopener" aria-label="TikTok @qimenmetaphysics" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3h-3v12.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.7 5.7 0 1 0 4.8 5.6V9.1a7.3 7.3 0 0 0 4.2 1.3V7.4A4.3 4.3 0 0 1 16.6 3Z"/></svg></a><span>@qimenmetaphysics</span></div></div>
+    <div><p><a href="#services">服务</a> · <a href="#book">预约咨询</a> · <a href="chart.html">奇门排盘</a> · <a href="articles.html">文章</a></p><p>WhatsApp <a href="https://wa.me/6588589988">+65 8858 9988</a></p><p>hello@qimenmetaphysics.com</p></div>
+    <div><p>解读仅供参考与反思，不能替代医疗、法律或财务方面的专业意见。</p><p>© <span id="yr"></span> Qimen Metaphysics</p></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6588589988?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E5%A5%87%E9%97%A8%E8%A7%A3%E8%AF%BB%E3%80%82" target="_blank" rel="noopener" aria-label="通过 WhatsApp 联系"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5C9.1 3.5 3.5 9 3.5 15.8c0 2.4.7 4.6 1.9 6.5L3.6 28.5l6.4-1.7c1.8 1 3.8 1.5 6 1.5 6.9 0 12.5-5.5 12.5-12.4S22.9 3.5 16 3.5Z" fill="#fff"/><path d="M16 5.6c-5.7 0-10.3 4.6-10.3 10.2 0 2.2.7 4.2 1.9 5.8l-1.1 4 4.2-1.1c1.6 1 3.4 1.5 5.3 1.5 5.7 0 10.3-4.5 10.3-10.2S21.7 5.6 16 5.6Z" fill="#25D366"/><path d="M12.3 10.6c-.3-.6-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.8 5.9 5.2 2.9 1.1 3.5.9 4.1.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4l-2.3-1.1c-.3-.1-.5-.2-.8.2l-1 1.3c-.2.2-.4.3-.7.1-.4-.2-1.5-.5-2.8-1.7-1-.9-1.7-2-1.9-2.4-.2-.4 0-.5.2-.7l.5-.6c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.6l-1.1-2.5Z" fill="#fff"/></svg><span>WhatsApp</span></a>
+<style>
+.wa-float{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;font:600 15px Figtree,sans-serif;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .15s}
+.wa-float:hover{transform:translateY(-2px)}
+.wa-float svg{width:40px;height:40px}
+@media(max-width:600px){.wa-float{padding:8px}.wa-float span{display:none}}
+footer{padding-bottom:96px!important}
+</style>
+<script>
+{
+const SERVICES = [
+  {cn:'问', name:'问事占卜', sub:'', text:'以你提问的那一刻起盘，回答一个具体的问题。', pts:['感情、事业、生意或考试','谁占上风，该怎么做','下一步的最佳时机'], price:'US$88', len:'45分钟咨询 + 详细报告', free:true},
+  {cn:'命', name:'命盘解读', sub:'', text:'解读你的出生盘：性格、长处与人生格局。', pts:['性格、事业与感情各宫','未来十年逐年走势','与伴侣的合盘（加选）'], price:'US$98', len:'45分钟咨询 + 详细报告', free:true},
+  {cn:'择', name:'择日', sub:'', text:'为重要的事情挑选最有利的日子和时辰。', pts:['婚礼、开业、签约、搬家','按优劣排序的日期与时辰','配合你本人的命盘'], price:'US$108', len:'详细报告，附推荐日期与时辰'},
+  {cn:'风', name:'风水', sub:'', text:'把你的命盘对应到住家或办公室的各个方位。', pts:['哪些房间和方位对你有利','书桌、床位与大门的摆放','需要调整的五行颜色与物品'], price:'US$188', len:'1小时线上咨询'}
+];
+// While "free" is true, the card shows the price struck through, "Free", and the written-report-only note.
+// To end the offer, delete ", free:true" from that service.
+const FAQ = [
+  ['需要确切的出生时间吗？','问事不需要：盘局是以你提问的那一刻起的。命盘解读、配合你本人的择日或风水，出生时间越准确，效果越好。如果你只知道大概的时间，请告诉我，我会说明还能看出哪些内容。'],
+  ['奇门和八字、星座有什么不同？','八字看的是你的出生四柱。奇门再加上时间、方位和你身边的人，所以特别适合问具体的事情、择日和规划行动。'],
+  ['可以线上咨询吗？','可以。大部分咨询通过视频进行，盘局按你出生地或提问所在地的时区计算。'],
+  ['需要准备什么？','把你的问题尽量写清楚；如果服务需要，也请准备出生日期、时间和地点。风水咨询请准备一张标明北方的平面图。'],
+  ['我的资料会保密吗？','会。你的出生资料和问题只用于准备解读，绝不会出售或分享。只有在你勾选同意后，我才会发送资讯或优惠给你，你也可以随时取消。']
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+// Nine-palace board in the Lo Shu layout, with each door and star in its home palace
+const SYM = {4:'☴',9:'☲',2:'☷',3:'☳',7:'☱',8:'☶',1:'☵',6:'☰'};
+const PAL = {4:['巽','杜','辅','Obstruct','Advisor'],9:['离','景','英','View','Fearless'],2:['坤','死','芮','Death','Problem'],3:['震','伤','冲','Injury','Impulse'],7:['兑','惊','柱','Dispute','Destroyer'],8:['艮','生','任','Life','Diplomat'],1:['坎','休','蓬','Rest','Bandit'],6:['乾','开','心','Open','Doctor']};
+const GOOD = new Set(['开','休','生']);
+$('board').innerHTML = [4,9,2,3,5,7,8,1,6].map((p, i) => {
+  if (p === 5) return `<div class="p c in" style="animation-delay:${i*70}ms"><img src="../assets/seal-240.png" alt="Qimen Metaphysics seal"></div>`;
+  const [tri, door, star, en, sen] = PAL[p];
+  return `<div class="p in ${GOOD.has(door) ? 'good' : ''} ${p === 8 ? 'hl' : ''}" style="animation-delay:${i*70}ms"><div class="n"><span>${p}<b aria-hidden="true">${SYM[p]}</b></span><i>${tri}</i></div><div class="g">${door}门<em>${en} Door</em></div><div class="s">天${star}<em>${sen} Star</em></div></div>`;
+}).join('');
+
+$('services-grid').innerHTML = SERVICES.map(s => `<article class="card${s.free ? ' promo' : ''}">${s.free ? '<span class="badge">限时免费</span>' : ''}<div class="glyph">${s.cn}</div><h3>${esc(s.name)} <span class="cn" style="color:var(--muted);font-size:.7em">${s.sub}</span></h3><div><p>${esc(s.text)}</p><ul>${s.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>${s.free ? '<p class="offer">限时优惠：详细报告免费。45分钟咨询不包括在免费优惠内。</p>' : ''}<div class="price"><span>${esc(s.len)}</span>${s.free ? `<b><s>${esc(s.price)}</s> 免费</b>` : `<b>${esc(s.price)}</b>`}</div></article>`).join('');
+$('fService').innerHTML = SERVICES.map(s => `<option>${esc(s.name)}</option>`).join('') + '<option>还没决定</option>';
+$('qa').innerHTML = FAQ.map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+$('yr').textContent = new Date().getFullYear();
+
+const WA = '6588589988';
+// Birth time selectors and country list
+$('fBHour').innerHTML += Array.from({length: 12}, (_, i) => `<option>${i + 1}</option>`).join('');
+$('fBMin').innerHTML += Array.from({length: 60}, (_, i) => `<option>${String(i).padStart(2, '0')}</option>`).join('');
+$('fBDate').max = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+$('fBUnknown').addEventListener('change', e => ['fBHour', 'fBMin', 'fBAmpm'].forEach(id => { $(id).disabled = e.target.checked; }));
+const COMMON = ["新加坡", "马来西亚", "印度尼西亚", "文莱", "泰国", "越南", "菲律宾", "中国", "香港", "澳门", "台湾", "澳大利亚", "英国", "美国"];
+const COUNTRIES = ["阿富汗", "奥兰群岛", "阿尔巴尼亚", "阿尔及利亚", "美属萨摩亚", "安道尔", "安哥拉", "安圭拉", "安提瓜和巴布达", "阿根廷", "亚美尼亚", "阿鲁巴", "澳大利亚", "奥地利", "阿塞拜疆", "巴哈马", "巴林", "孟加拉国", "巴巴多斯", "白俄罗斯", "比利时", "伯利兹", "贝宁", "百慕大", "不丹", "玻利维亚", "波斯尼亚和黑塞哥维那", "博茨瓦纳", "布韦岛", "巴西", "英属印度洋领地", "英属维尔京群岛", "文莱", "保加利亚", "布基纳法索", "布隆迪", "柬埔寨", "喀麦隆", "加拿大", "佛得角", "荷属加勒比区", "开曼群岛", "中非共和国", "乍得", "智利", "中国", "圣诞岛", "科科斯（基林）群岛", "哥伦比亚", "科摩罗", "刚果（布）", "刚果（金）", "库克群岛", "哥斯达黎加", "克罗地亚", "古巴", "库拉索", "塞浦路斯", "捷克", "科特迪瓦", "丹麦", "吉布提", "多米尼克", "多米尼加共和国", "厄瓜多尔", "埃及", "萨尔瓦多", "赤道几内亚", "厄立特里亚", "爱沙尼亚", "斯威士兰", "埃塞俄比亚", "福克兰群岛", "法罗群岛", "斐济", "芬兰", "法国", "法属圭亚那", "法属波利尼西亚", "法属南部领地", "加蓬", "冈比亚", "格鲁吉亚", "德国", "加纳", "直布罗陀", "希腊", "格陵兰", "格林纳达", "瓜德罗普", "关岛", "危地马拉", "根西岛", "几内亚", "几内亚比绍", "圭亚那", "海地", "赫德岛和麦克唐纳群岛", "洪都拉斯", "香港", "匈牙利", "冰岛", "印度", "印度尼西亚", "伊朗", "伊拉克", "爱尔兰", "马恩岛", "以色列", "意大利", "牙买加", "日本", "泽西岛", "约旦", "哈萨克斯坦", "肯尼亚", "基里巴斯", "科索沃", "科威特", "吉尔吉斯斯坦", "老挝", "拉脱维亚", "黎巴嫩", "莱索托", "利比里亚", "利比亚", "列支敦士登", "立陶宛", "卢森堡", "澳门", "马达加斯加", "马拉维", "马来西亚", "马尔代夫", "马里", "马耳他", "马绍尔群岛", "马提尼克", "毛里塔尼亚", "毛里求斯", "马约特", "墨西哥", "密克罗尼西亚", "摩尔多瓦", "摩纳哥", "蒙古", "黑山", "蒙特塞拉特", "摩洛哥", "莫桑比克", "缅甸", "纳米比亚", "瑙鲁", "尼泊尔", "荷兰", "新喀里多尼亚", "新西兰", "尼加拉瓜", "尼日尔", "尼日利亚", "纽埃", "诺福克岛", "朝鲜", "北马其顿", "北马里亚纳群岛", "挪威", "阿曼", "巴基斯坦", "帕劳", "巴勒斯坦领土", "巴拿马", "巴布亚新几内亚", "巴拉圭", "秘鲁", "菲律宾", "皮特凯恩群岛", "波兰", "葡萄牙", "波多黎各", "卡塔尔", "罗马尼亚", "俄罗斯", "卢旺达", "留尼汪", "萨摩亚", "圣马力诺", "萨克岛", "沙特阿拉伯", "塞内加尔", "塞尔维亚", "塞舌尔", "塞拉利昂", "新加坡", "荷属圣马丁", "斯洛伐克", "斯洛文尼亚", "所罗门群岛", "索马里", "南非", "南乔治亚和南桑威奇群岛", "韩国", "南苏丹", "西班牙", "斯里兰卡", "圣巴泰勒米", "圣赫勒拿", "圣基茨和尼维斯", "圣卢西亚", "法属圣马丁", "圣皮埃尔和密克隆群岛", "圣文森特和格林纳丁斯", "苏丹", "苏里南", "斯瓦尔巴和扬马延", "瑞典", "瑞士", "叙利亚", "圣多美和普林西比", "台湾", "塔吉克斯坦", "坦桑尼亚", "泰国", "东帝汶", "多哥", "托克劳", "汤加", "特立尼达和多巴哥", "突尼斯", "土库曼斯坦", "特克斯和凯科斯群岛", "图瓦卢", "土耳其", "美属维尔京群岛", "乌干达", "乌克兰", "阿拉伯联合酋长国", "英国", "美国", "乌拉圭", "乌兹别克斯坦", "瓦努阿图", "梵蒂冈", "委内瑞拉", "越南", "瓦利斯和富图纳", "西撒哈拉", "也门", "赞比亚", "津巴布韦"];
+$('fBCountry').innerHTML += `<optgroup label="常用">${COMMON.map(c => `<option>${c}</option>`).join('')}</optgroup><optgroup label="所有国家">${COUNTRIES.map(c => `<option>${c}</option>`).join('')}</optgroup>`;
+const DIAL = [["阿富汗", 93], ["奥兰群岛", 358], ["阿尔巴尼亚", 355], ["阿尔及利亚", 213], ["美属萨摩亚", 1], ["安道尔", 376], ["安哥拉", 244], ["安圭拉", 1], ["安提瓜和巴布达", 1], ["阿根廷", 54], ["亚美尼亚", 374], ["阿鲁巴", 297], ["阿森松岛", 247], ["澳大利亚", 61], ["奥地利", 43], ["阿塞拜疆", 994], ["巴哈马", 1], ["巴林", 973], ["孟加拉国", 880], ["巴巴多斯", 1], ["白俄罗斯", 375], ["比利时", 32], ["伯利兹", 501], ["贝宁", 229], ["百慕大", 1], ["不丹", 975], ["玻利维亚", 591], ["波斯尼亚和黑塞哥维那", 387], ["博茨瓦纳", 267], ["巴西", 55], ["英属印度洋领地", 246], ["英属维尔京群岛", 1], ["文莱", 673], ["保加利亚", 359], ["布基纳法索", 226], ["布隆迪", 257], ["柬埔寨", 855], ["喀麦隆", 237], ["加拿大", 1], ["佛得角", 238], ["荷属加勒比区", 599], ["开曼群岛", 1], ["中非共和国", 236], ["乍得", 235], ["智利", 56], ["中国", 86], ["圣诞岛", 61], ["科科斯（基林）群岛", 61], ["哥伦比亚", 57], ["科摩罗", 269], ["刚果（布）", 242], ["刚果（金）", 243], ["库克群岛", 682], ["哥斯达黎加", 506], ["科特迪瓦", 225], ["克罗地亚", 385], ["古巴", 53], ["库拉索", 599], ["塞浦路斯", 357], ["捷克", 420], ["丹麦", 45], ["吉布提", 253], ["多米尼克", 1], ["多米尼加共和国", 1], ["厄瓜多尔", 593], ["埃及", 20], ["萨尔瓦多", 503], ["赤道几内亚", 240], ["厄立特里亚", 291], ["爱沙尼亚", 372], ["斯威士兰", 268], ["埃塞俄比亚", 251], ["福克兰群岛", 500], ["法罗群岛", 298], ["斐济", 679], ["芬兰", 358], ["法国", 33], ["法属圭亚那", 594], ["法属波利尼西亚", 689], ["加蓬", 241], ["冈比亚", 220], ["格鲁吉亚", 995], ["德国", 49], ["加纳", 233], ["直布罗陀", 350], ["希腊", 30], ["格陵兰", 299], ["格林纳达", 1], ["瓜德罗普", 590], ["关岛", 1], ["危地马拉", 502], ["根西岛", 44], ["几内亚", 224], ["几内亚比绍", 245], ["圭亚那", 592], ["海地", 509], ["洪都拉斯", 504], ["香港", 852], ["匈牙利", 36], ["冰岛", 354], ["印度", 91], ["印度尼西亚", 62], ["伊朗", 98], ["伊拉克", 964], ["爱尔兰", 353], ["马恩岛", 44], ["以色列", 972], ["意大利", 39], ["牙买加", 1], ["日本", 81], ["泽西岛", 44], ["约旦", 962], ["哈萨克斯坦", 7], ["肯尼亚", 254], ["基里巴斯", 686], ["科索沃", 383], ["科威特", 965], ["吉尔吉斯斯坦", 996], ["老挝", 856], ["拉脱维亚", 371], ["黎巴嫩", 961], ["莱索托", 266], ["利比里亚", 231], ["利比亚", 218], ["列支敦士登", 423], ["立陶宛", 370], ["卢森堡", 352], ["澳门", 853], ["马达加斯加", 261], ["马拉维", 265], ["马来西亚", 60], ["马尔代夫", 960], ["马里", 223], ["马耳他", 356], ["马绍尔群岛", 692], ["马提尼克", 596], ["毛里塔尼亚", 222], ["毛里求斯", 230], ["马约特", 262], ["墨西哥", 52], ["密克罗尼西亚", 691], ["摩尔多瓦", 373], ["摩纳哥", 377], ["蒙古", 976], ["黑山", 382], ["蒙特塞拉特", 1], ["摩洛哥", 212], ["莫桑比克", 258], ["缅甸", 95], ["纳米比亚", 264], ["瑙鲁", 674], ["尼泊尔", 977], ["荷兰", 31], ["新喀里多尼亚", 687], ["新西兰", 64], ["尼加拉瓜", 505], ["尼日尔", 227], ["尼日利亚", 234], ["纽埃", 683], ["诺福克岛", 672], ["朝鲜", 850], ["北马其顿", 389], ["北马里亚纳群岛", 1], ["挪威", 47], ["阿曼", 968], ["巴基斯坦", 92], ["帕劳", 680], ["巴勒斯坦领土", 970], ["巴拿马", 507], ["巴布亚新几内亚", 675], ["巴拉圭", 595], ["秘鲁", 51], ["菲律宾", 63], ["波兰", 48], ["葡萄牙", 351], ["波多黎各", 1], ["卡塔尔", 974], ["留尼汪", 262], ["罗马尼亚", 40], ["俄罗斯", 7], ["卢旺达", 250], ["萨摩亚", 685], ["圣马力诺", 378], ["圣多美和普林西比", 239], ["沙特阿拉伯", 966], ["塞内加尔", 221], ["塞尔维亚", 381], ["塞舌尔", 248], ["塞拉利昂", 232], ["新加坡", 65], ["荷属圣马丁", 1], ["斯洛伐克", 421], ["斯洛文尼亚", 386], ["所罗门群岛", 677], ["索马里", 252], ["南非", 27], ["韩国", 82], ["南苏丹", 211], ["西班牙", 34], ["斯里兰卡", 94], ["圣巴泰勒米", 590], ["圣赫勒拿", 290], ["圣基茨和尼维斯", 1], ["圣卢西亚", 1], ["法属圣马丁", 590], ["圣皮埃尔和密克隆群岛", 508], ["圣文森特和格林纳丁斯", 1], ["苏丹", 249], ["苏里南", 597], ["斯瓦尔巴和扬马延", 47], ["瑞典", 46], ["瑞士", 41], ["叙利亚", 963], ["台湾", 886], ["塔吉克斯坦", 992], ["坦桑尼亚", 255], ["泰国", 66], ["东帝汶", 670], ["多哥", 228], ["托克劳", 690], ["汤加", 676], ["特立尼达和多巴哥", 1], ["特里斯坦-达库尼亚群岛", 290], ["突尼斯", 216], ["土耳其", 90], ["土库曼斯坦", 993], ["特克斯和凯科斯群岛", 1], ["图瓦卢", 688], ["美属维尔京群岛", 1], ["乌干达", 256], ["乌克兰", 380], ["阿拉伯联合酋长国", 971], ["英国", 44], ["美国", 1], ["乌拉圭", 598], ["乌兹别克斯坦", 998], ["瓦努阿图", 678], ["梵蒂冈", 39], ["委内瑞拉", 58], ["越南", 84], ["瓦利斯和富图纳", 681], ["西撒哈拉", 212], ["也门", 967], ["赞比亚", 260], ["津巴布韦", 263]];
+const DIAL_COMMON = [['新加坡',65],['马来西亚',60],['印度尼西亚',62],['香港',852],['中国',86],['台湾',886],['澳大利亚',61],['英国',44],['美国',1]];
+$('fCC').innerHTML = `<optgroup label="常用">${DIAL_COMMON.map(([n, c]) => `<option value="${c}">+${c} ${n}</option>`).join('')}</optgroup><optgroup label="所有国家">${DIAL.map(([n, c]) => `<option value="${c}">+${c} ${n}</option>`).join('')}</optgroup>`;
+$('fCC').value = '65';
+// Closed: show only the code (+65). Open: show code and country.
+const cc = $('fCC');
+[...cc.options].forEach(o => { o.dataset.full = o.textContent; });
+const ccFull = () => { [...cc.options].forEach(o => { o.textContent = o.dataset.full; }); };
+const ccShort = () => { ccFull(); const o = cc.options[cc.selectedIndex]; if (o) o.textContent = '+' + o.value; };
+['mousedown', 'touchstart', 'focus', 'keydown'].forEach(ev => cc.addEventListener(ev, ccFull, { passive: true }));
+['change', 'blur'].forEach(ev => cc.addEventListener(ev, ccShort));
+ccShort();
+let reqText = '';
+$('bookForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('fName').value.trim(), q = $('fQ').value.trim();
+  const mobile = $('fMobile').value.replace(/[^0-9]/g, '').replace(/^0+/, ''), email = $('fEmail').value.trim();
+  const miss = !name ? ['fName', '姓名'] : mobile.length < 6 || mobile.length > 14 ? ['fMobile', '有效的手机号码'] : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? ['fEmail', '有效的电邮地址'] : !q ? ['fQ', '你的问题'] : null;
+  if (miss) { $('fMsg').textContent = `请填写${miss[1]}。`; $(miss[0]).focus(); return; }
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const bd = $('fBDate').value, h = $('fBHour').value, mi = $('fBMin').value;
+  const dateTxt = bd ? (([y, m, d]) => `${y}年${+m}月${+d}日`)(bd.split('-')) : '未提供';
+  const timeTxt = $('fBUnknown').checked ? '不清楚' : (h && mi ? `${$('fBAmpm').value === 'AM' ? '上午' : '下午'}${h}:${mi}` : '未提供');
+  const place = [$('fBCity').value.trim(), $('fBCountry').value.trim()].filter(Boolean).join('，') || '未提供';
+  reqText = `您好，我想预约咨询。\n姓名：${name}\n手机：+${$('fCC').value} ${mobile}\n电邮：${email}\n服务：${$('fService').value}\n咨询方式：${$('fFormat').value}\n出生日期：${dateTxt}\n出生时间：${timeTxt}\n出生地点：${place}\n问题：${q}\n接收资讯与优惠：${$('fOptin').checked ? '愿意' : '不需要'}`;
+  $('outText').textContent = reqText;
+  $('sendWa').href = `https://wa.me/${WA}?text=${encodeURIComponent(reqText)}`;
+  $('out').classList.add('show');
+  $('fMsg').textContent = '预约内容已准备好。请通过 WhatsApp 发送，或复制到电邮中。';
+});
+$('copyReq').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(reqText); $('fMsg').textContent = '已复制。'; }
+  catch { $('fMsg').textContent = '请选取上方文字并复制。'; }
+});
+}
+</script>
+</body>
+</html>
