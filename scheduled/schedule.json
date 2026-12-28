@@ -7,7 +7,13 @@
   "date": "31 December 2026",
   "read": "5 min read",
   "glyph": "九宫",
-  "red": false
+  "red": false,
+  "zh": {
+   "title": "九宫：初识你的奇门盘",
+   "summary": "奇门盘的三乘三方格代表什么，为什么南方在上，以及如何看懂它。",
+   "date": "2026年12月31日",
+   "read": "约5分钟"
+  }
  },
  {
   "file": "the-fire-goat-year-2027.html",
@@ -17,7 +23,13 @@
   "date": "7 January 2027",
   "read": "5 min read",
   "glyph": "丁未",
-  "red": true
+  "red": true,
+  "zh": {
+   "title": "丁未火羊年：2027年会带来什么",
+   "summary": "2027年2月4日立春开始的丁未年，有怎样的能量，以及如何顺势规划这一年。",
+   "date": "2027年1月7日",
+   "read": "约5分钟"
+  }
  },
  {
   "file": "the-eight-doors.html",
@@ -27,7 +39,13 @@
   "date": "14 January 2027",
   "read": "5 min read",
   "glyph": "八门",
-  "red": false
+  "red": false,
+  "zh": {
+   "title": "八门：奇门如何看人的作为",
+   "summary": "开门、生门、休门以及其他五门：每一门的含义，以及为什么门是奇门宫位的核心。",
+   "date": "2027年1月14日",
+   "read": "约5分钟"
+  }
  },
  {
   "file": "the-nine-stars.html",
@@ -37,7 +55,13 @@
   "date": "21 January 2027",
   "read": "5 min read",
   "glyph": "九星",
-  "red": false
+  "red": false,
+  "zh": {
+   "title": "九星：时机与当下的环境",
+   "summary": "奇门盘的九星，从睿智的天辅到大胆的天蓬，以及它们关于时机的提示。",
+   "date": "2027年1月21日",
+   "read": "约5分钟"
+  }
  },
  {
   "file": "the-eight-gods.html",
@@ -47,7 +71,13 @@
   "date": "28 January 2027",
   "read": "5 min read",
   "glyph": "八神",
-  "red": false
+  "red": false,
+  "zh": {
+   "title": "八神：奇门盘中看不见的力量",
+   "summary": "值符、螣蛇、玄武以及其他八神：盘中关于运气和暗中助力的一层。",
+   "date": "2027年1月28日",
+   "read": "约5分钟"
+  }
  },
  {
   "file": "li-chun-the-qimen-new-year.html",
@@ -57,7 +87,13 @@
   "date": "4 February 2027",
   "read": "4 min read",
   "glyph": "立春",
-  "red": true
+  "red": true,
+  "zh": {
+   "title": "立春：为什么奇门新年从今天开始，而不是农历新年",
+   "summary": "丁未年已于今早立春时开始。为什么奇门以节气而不是农历新年来计算年份。",
+   "date": "2027年2月4日",
+   "read": "约4分钟"
+  }
  },
  {
   "file": "the-24-solar-terms.html",
@@ -67,7 +103,13 @@
   "date": "11 February 2027",
   "read": "5 min read",
   "glyph": "节气",
-  "red": false
+  "red": false,
+  "zh": {
+   "title": "二十四节气：为什么奇门跟随太阳",
+   "summary": "二十四节气按太阳划分一年。它们是什么，以及为什么奇门盘在每个节气都会改变。",
+   "date": "2027年2月11日",
+   "read": "约5分钟"
+  }
  },
  {
   "file": "emptiness-and-the-horse.html",
@@ -77,6 +119,12 @@
   "date": "18 February 2027",
   "read": "4 min read",
   "glyph": "空马",
-  "red": false
+  "red": false,
+  "zh": {
+   "title": "空亡与马星：盘局说“还没到”或“要动了”",
+   "summary": "奇门盘上的两个小标记“空”和“马”，会改变整个解读：空亡与驿马星的含义。",
+   "date": "2027年2月18日",
+   "read": "约4分钟"
+  }
  }
 ]
